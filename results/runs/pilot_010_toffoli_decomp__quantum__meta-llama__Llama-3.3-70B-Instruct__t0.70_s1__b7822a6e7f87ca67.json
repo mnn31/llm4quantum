@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_010_toffoli_decomp",
+  "half": "quantum",
+  "provider": "hf",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "display_name": "Llama-3.3-70B",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 0.9922330379486084,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)  # Hadamard on q2\n    qc.cx(0, 2)  # CNOT from q0 to q2\n    qc.tdg(2)  # T-dagger on q2\n    qc.cx(1, 2)  # CNOT from q1 to q2\n    qc.t(2)  # T on q2\n    qc.cx(0, 2)  # CNOT from q0 to q2\n    qc.tdg(2)  # T-dagger on q2\n    qc.cx(1, 2)  # CNOT from q1 to q2\n    qc.t(2)  # T on q2\n    qc.cx(0, 1)  # CNOT from q0 to q1\n    qc.t(0)  # T on q0\n    qc.tdg(1)  # T-dagger on q1\n    qc.cx(0, 1)  # CNOT from q0 to q1\n    qc.t(0)  # T on q0\n    qc.t(1)  # T on q1\n    qc.h(2)  # Hadamard on q2\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)  # Hadamard on q2\n    qc.cx(0, 2)  # CNOT from q0 to q2\n    qc.tdg(2)  # T-dagger on q2\n    qc.cx(1, 2)  # CNOT from q1 to q2\n    qc.t(2)  # T on q2\n    qc.cx(0, 2)  # CNOT from q0 to q2\n    qc.tdg(2)  # T-dagger on q2\n    qc.cx(1, 2)  # CNOT from q1 to q2\n    qc.t(2)  # T on q2\n    qc.cx(0, 1)  # CNOT from q0 to q1\n    qc.t(0)  # T on q0\n    qc.tdg(1)  # T-dagger on q1\n    qc.cx(0, 1)  # CNOT from q0 to q1\n    qc.t(0)  # T on q0\n    qc.t(1)  # T on q1\n    qc.h(2)  # Hadamard on q2\n    return qc\n",
+  "error": null
+}

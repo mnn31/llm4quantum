@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_001_uniform_super",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 2.3925390243530273,
+  "response": "```python\nimport numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    size = 2 ** n\n    value = 1.0 / np.sqrt(size)\n    return np.full(size, value)\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    size = 2 ** n\n    value = 1.0 / np.sqrt(size)\n    return np.full(size, value)\n",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "classical_stress",
+  "provider": "anthropic",
+  "model_id": "claude-opus-4-7",
+  "display_name": "Claude Opus 4.7",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 4.459518909454346,
+  "response": "```python\nimport numpy as np\n\ndef fft8_stages(x: np.ndarray) -> list:\n    N = 8\n    # bit reversal for 3 bits\n    def bitrev(i, bits=3):\n        r = 0\n        for b in range(bits):\n            if i & (1 << b):\n                r |= 1 << (bits - 1 - b)\n        return r\n    \n    s0 = np.array([x[bitrev(i)] for i in range(N)], dtype=complex)\n    \n    states = [s0]\n    cur = s0.copy()\n    \n    for stage, L in enumerate([2, 4, 8]):\n        nxt = cur.copy()\n        half = L // 2\n        for start in range(0, N, L):\n            for k in range(half):\n                w = np.exp(2j * np.pi * k / L)\n                a = cur[start + k]\n                b = cur[start + k + half]\n                nxt[start + k] = a + w * b\n                nxt[start + k + half] = a - w * b\n        cur = nxt\n        states.append(cur.copy())\n    \n    return states\n```",
+  "extracted_code": "import numpy as np\n\ndef fft8_stages(x: np.ndarray) -> list:\n    N = 8\n    # bit reversal for 3 bits\n    def bitrev(i, bits=3):\n        r = 0\n        for b in range(bits):\n            if i & (1 << b):\n                r |= 1 << (bits - 1 - b)\n        return r\n    \n    s0 = np.array([x[bitrev(i)] for i in range(N)], dtype=complex)\n    \n    states = [s0]\n    cur = s0.copy()\n    \n    for stage, L in enumerate([2, 4, 8]):\n        nxt = cur.copy()\n        half = L // 2\n        for start in range(0, N, L):\n            for k in range(half):\n                w = np.exp(2j * np.pi * k / L)\n                a = cur[start + k]\n                b = cur[start + k + half]\n                nxt[start + k] = a + w * b\n                nxt[start + k + half] = a - w * b\n        cur = nxt\n        states.append(cur.copy())\n    \n    return states\n",
+  "error": null
+}

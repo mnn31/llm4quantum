@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_010_toffoli_decomp",
+  "half": "quantum",
+  "provider": "anthropic",
+  "model_id": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 4.438924074172974,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Standard decomposition of Toffoli gate using H, T, Tdg, and CNOT gates\n    # Controls: q0, q1; Target: q2\n    \n    qc.h(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    \n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Standard decomposition of Toffoli gate using H, T, Tdg, and CNOT gates\n    # Controls: q0, q1; Target: q2\n    \n    qc.h(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    \n    return qc\n",
+  "error": null
+}

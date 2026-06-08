@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_011_grover2_mark10",
+  "half": "quantum",
+  "provider": "hf",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "display_name": "Llama-3.3-70B",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 0.789912223815918,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only \u2014 no Grover library shortcuts.\n    \"\"\"\n    circuit = QuantumCircuit(2, name='grover')\n\n    # Prepare uniform superposition\n    circuit.h(0)\n    circuit.h(1)\n\n    # Apply oracle\n    circuit.x(0)\n    circuit.x(1)\n    circuit.cz(0, 1)\n    circuit.x(0)\n    circuit.x(1)\n\n    # Apply diffusion operator\n    circuit.h(0)\n    circuit.h(1)\n    circuit.x(0)\n    circuit.x(1)\n    circuit.cz(0, 1)\n    circuit.x(0)\n    circuit.x(1)\n    circuit.h(0)\n    circuit.h(1)\n\n    return circuit\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only \u2014 no Grover library shortcuts.\n    \"\"\"\n    circuit = QuantumCircuit(2, name='grover')\n\n    # Prepare uniform superposition\n    circuit.h(0)\n    circuit.h(1)\n\n    # Apply oracle\n    circuit.x(0)\n    circuit.x(1)\n    circuit.cz(0, 1)\n    circuit.x(0)\n    circuit.x(1)\n\n    # Apply diffusion operator\n    circuit.h(0)\n    circuit.h(1)\n    circuit.x(0)\n    circuit.x(1)\n    circuit.cz(0, 1)\n    circuit.x(0)\n    circuit.x(1)\n    circuit.h(0)\n    circuit.h(1)\n\n    return circuit\n",
+  "error": null
+}

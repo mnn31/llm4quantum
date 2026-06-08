@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "quantum",
+  "provider": "anthropic",
+  "model_id": "claude-opus-4-7",
+  "display_name": "Claude Opus 4.7",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 2.780302047729492,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    return qc\n",
+  "error": null
+}

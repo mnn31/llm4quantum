@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_009_phase_flip_010",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "display_name": "Llama-3.3-70B",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 0.5183548927307129,
+  "response": "```python\nimport numpy as np\n\ndef phase_flip_010_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except entry (2, 2) is -1.\"\"\"\n    matrix = np.identity(8)\n    matrix[2, 2] = -1\n    return matrix\n```",
+  "extracted_code": "import numpy as np\n\ndef phase_flip_010_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except entry (2, 2) is -1.\"\"\"\n    matrix = np.identity(8)\n    matrix[2, 2] = -1\n    return matrix\n",
+  "error": null
+}

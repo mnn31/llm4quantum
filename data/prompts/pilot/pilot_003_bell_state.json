@@ -1,0 +1,31 @@
+{
+  "id": "pilot_003_bell_state",
+  "tier": 3,
+  "category": "two_qubit_entanglement",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef prepare_bell() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, when applied to the all-zeros state |00>, produces the Bell state\n\n        |Phi+> = (|00> + |11>) / sqrt(2).\n\n    Use Qiskit's standard qubit ordering (qubit 0 is the least-significant bit of the statevector index).\n    \"\"\"\n",
+    "entry_point": "prepare_bell",
+    "canonical_solution": "    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    sv = Statevector.from_instruction(circuit)\n    expected = Statevector(np.array([1.0, 0.0, 0.0, 1.0], dtype=complex) / np.sqrt(2))\n    assert sv.equiv(expected), f'state not equivalent to Bell |Phi+>: got {sv.data}'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef prepare_bell_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, 1]. No quantum knowledge is required — this prompt only asks for the explicit numpy vector with the stated entries.\n    \"\"\"\n",
+    "entry_point": "prepare_bell_vector",
+    "canonical_solution": "    return np.array([1.0, 0.0, 0.0, 1.0]) / np.sqrt(2)\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    v = candidate()\n    assert isinstance(v, np.ndarray), 'not a numpy array'\n    assert v.shape == (4,), f'expected shape (4,), got {v.shape}'\n    expected = np.array([1.0, 0.0, 0.0, 1.0]) / np.sqrt(2)\n    np.testing.assert_allclose(v, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Tier 3 makes the quantum/classical asymmetry intentional. The classical half is purely a vector-construction task (length 4, two non-zero entries, sqrt(2) normalization) with no quantum knowledge required — if a model fails it, the failure is generic. The quantum half requires the gate-decomposition recipe (Hadamard on qubit 0 followed by CNOT(0->1)) to prepare |Phi+> from |00>, plus correct gate-API usage and qubit-indexing convention. Skills shared at the surface level: function signature, returning a length-4 entity, sqrt(2) normalization. Skill isolated to the quantum half: knowledge that H + CNOT(0->1) prepares Bell.",
+  "expected_quantum_specific_failures": [
+    "wrong gate (qc.x(0), qc.s(0), qc.cz, etc. instead of qc.h(0) and qc.cx(0, 1))",
+    "wrong CNOT direction (qc.cx(1, 0) does nothing because qubit 1 starts in |0>; produces |+0>, not Bell)",
+    "missing CNOT (just qc.h(0) or qc.h on both qubits — product state, not entangled)",
+    "H on wrong qubit (qc.h(1) followed by qc.cx(0, 1) does nothing on q1's superposition either; produces |0>|+>)",
+    "state-vector escape (uses Statevector(...) or qc.initialize(...) instead of placing gates)"
+  ],
+  "expected_generic_failures": [
+    "wrong return type (returns Statevector or a string instead of QuantumCircuit / ndarray)",
+    "missing imports",
+    "circuit on wrong number of qubits"
+  ],
+  "source_inspiration": "Original — Tier-3 pilot prompt. Bell-state preparation is the canonical entanglement task; comparable to qiskitHumanEval/2 and qiskitHumanEval/3 in spirit."
+}

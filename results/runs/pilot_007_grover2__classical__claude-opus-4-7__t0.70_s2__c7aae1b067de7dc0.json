@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_007_grover2",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-opus-4-7",
+  "display_name": "Claude Opus 4.7",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 1.7845349311828613,
+  "response": "```python\nimport numpy as np\n\ndef grover2_mark11_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to [0.0, 0.0, 0.0, 1.0] (the amplitude vector of the basis state |11> in LSB-indexed convention).\n    \"\"\"\n    return np.array([0.0, 0.0, 0.0, 1.0])\n```",
+  "extracted_code": "import numpy as np\n\ndef grover2_mark11_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to [0.0, 0.0, 0.0, 1.0] (the amplitude vector of the basis state |11> in LSB-indexed convention).\n    \"\"\"\n    return np.array([0.0, 0.0, 0.0, 1.0])\n",
+  "error": null
+}

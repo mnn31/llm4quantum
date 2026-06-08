@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "classical_stress",
+  "provider": "anthropic",
+  "model_id": "claude-opus-4-7",
+  "display_name": "Claude Opus 4.7",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 4.105170011520386,
+  "response": "```python\nimport numpy as np\n\ndef fft8_stages(x: np.ndarray) -> list:\n    N = 8\n    # Bit-reversal permutation for N=8\n    bit_rev = [0, 4, 2, 6, 1, 5, 3, 7]\n    s0 = np.array([x[i] for i in bit_rev], dtype=complex)\n    \n    stages = [s0]\n    current = s0.copy()\n    \n    L = 2\n    while L <= N:\n        next_state = current.copy()\n        half = L // 2\n        for block_start in range(0, N, L):\n            for k in range(half):\n                w = np.exp(2j * np.pi * k / L)\n                a = current[block_start + k]\n                b = current[block_start + k + half]\n                next_state[block_start + k] = a + w * b\n                next_state[block_start + k + half] = a - w * b\n        current = next_state\n        stages.append(current.copy())\n        L *= 2\n    \n    return stages\n```",
+  "extracted_code": "import numpy as np\n\ndef fft8_stages(x: np.ndarray) -> list:\n    N = 8\n    # Bit-reversal permutation for N=8\n    bit_rev = [0, 4, 2, 6, 1, 5, 3, 7]\n    s0 = np.array([x[i] for i in bit_rev], dtype=complex)\n    \n    stages = [s0]\n    current = s0.copy()\n    \n    L = 2\n    while L <= N:\n        next_state = current.copy()\n        half = L // 2\n        for block_start in range(0, N, L):\n            for k in range(half):\n                w = np.exp(2j * np.pi * k / L)\n                a = current[block_start + k]\n                b = current[block_start + k + half]\n                next_state[block_start + k] = a + w * b\n                next_state[block_start + k + half] = a - w * b\n        current = next_state\n        stages.append(current.copy())\n        L *= 2\n    \n    return stages\n",
+  "error": null
+}

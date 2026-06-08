@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_007_grover2",
+  "half": "quantum",
+  "provider": "hf",
+  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "display_name": "Qwen2.5-Coder-32B",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 4.145678997039795,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef grover2_mark11() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |11> on a 2-qubit search space.\n\n    The circuit should:\n      1. Prepare uniform superposition over 2 qubits (Hadamard on each).\n      2. Apply the oracle that flips the phase of |11> (controlled-Z is sufficient on 2 qubits).\n      3. Apply the diffusion operator (inversion about the mean), which on 2 qubits is: H on each, X on each, controlled-Z, X on each, H on each.\n\n    With these three steps and 1 iteration, the resulting circuit applied to |00> should produce |11> (up to a global phase). Use primitive gates only \u2014 no Grover or QAOA library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    \n    # Step 1: Prepare uniform superposition\n    qc.h(0)\n    qc.h(1)\n    \n    # Step 2: Apply oracle (flip phase of |11>)\n    qc.cz(0, 1)\n    \n    # Step 3: Apply diffusion operator\n    qc.h(0)\n    qc.h(1)\n    qc.x(0)\n    qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0)\n    qc.x(1)\n    qc.h(0)\n    qc.h(1)\n    \n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef grover2_mark11() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |11> on a 2-qubit search space.\n\n    The circuit should:\n      1. Prepare uniform superposition over 2 qubits (Hadamard on each).\n      2. Apply the oracle that flips the phase of |11> (controlled-Z is sufficient on 2 qubits).\n      3. Apply the diffusion operator (inversion about the mean), which on 2 qubits is: H on each, X on each, controlled-Z, X on each, H on each.\n\n    With these three steps and 1 iteration, the resulting circuit applied to |00> should produce |11> (up to a global phase). Use primitive gates only \u2014 no Grover or QAOA library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    \n    # Step 1: Prepare uniform superposition\n    qc.h(0)\n    qc.h(1)\n    \n    # Step 2: Apply oracle (flip phase of |11>)\n    qc.cz(0, 1)\n    \n    # Step 3: Apply diffusion operator\n    qc.h(0)\n    qc.h(1)\n    qc.x(0)\n    qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0)\n    qc.x(1)\n    qc.h(0)\n    qc.h(1)\n    \n    return qc\n",
+  "error": null
+}

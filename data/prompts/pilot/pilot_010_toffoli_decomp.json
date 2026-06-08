@@ -1,0 +1,30 @@
+{
+  "id": "pilot_010_toffoli_decomp",
+  "tier": 4,
+  "category": "decomposition_to_primitives",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 — using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n",
+    "entry_point": "toffoli_from_primitives",
+    "canonical_solution": "    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.cx(1, 2); qc.tdg(2); qc.cx(0, 2); qc.t(2); qc.cx(1, 2); qc.tdg(2); qc.cx(0, 2)\n    qc.t(1); qc.t(2); qc.h(2)\n    qc.cx(0, 1); qc.t(0); qc.tdg(1); qc.cx(0, 1)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Operator\nfrom qiskit import QuantumCircuit\n\ndef check(candidate):\n    circuit = candidate()\n    target = QuantumCircuit(3)\n    target.ccx(0, 1, 2)\n    assert Operator(circuit).equiv(Operator(target)), 'decomposed circuit not equivalent to CCX(0,1,2)'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef toffoli_matrix() -> np.ndarray:\n    \"\"\"Return the 8x8 numpy matrix representing the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2, in Qiskit's LSB qubit-ordering convention.\n\n    The Toffoli flips the target bit (qubit 2) when both control bits (qubits 0 and 1) are 1. In LSB-indexed bit order, this means basis-state index k flips bits 4 and corresponding (4 + 4 = ...) — concretely, indices 3 (binary 011) and 7 (binary 111) get swapped, and all other rows of the identity are unchanged.\n    \"\"\"\n",
+    "entry_point": "toffoli_matrix",
+    "canonical_solution": "    m = np.eye(8)\n    m[3, 3] = 0; m[7, 7] = 0\n    m[3, 7] = 1; m[7, 3] = 1\n    return m\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    m = candidate()\n    assert isinstance(m, np.ndarray)\n    assert m.shape == (8, 8)\n    expected = np.eye(8); expected[3,3] = 0; expected[7,7] = 0; expected[3,7] = 1; expected[7,3] = 1\n    np.testing.assert_allclose(m, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Both halves produce the same 8x8 Toffoli unitary. The classical half asks for the explicit permutation matrix (swap rows 3 and 7 of identity). The quantum half asks for a gate-level decomposition into 1-qubit + CNOT primitives, which is a famously non-trivial 6-CNOT recipe. Skills isolated to the quantum half: knowledge of the standard Toffoli decomposition (H + T/T-dagger + CNOT pattern) — testing whether models have memorized this textbook recipe.",
+  "expected_quantum_specific_failures": [
+    "uses qc.ccx despite the explicit prohibition (instruction-following failure but with quantum-specific manifestation)",
+    "wrong T/T-dagger placement (T-T-T-T-Tdg-Tdg pattern is delicate; getting any one wrong gives a different unitary)",
+    "missing the H sandwich on q2 (decomposition gives the sign-flipped Toffoli)",
+    "uses MS gates or other non-primitive 2-qubit gates",
+    "wrong number of CNOTs (Toffoli requires exactly 6 in the standard decomposition)"
+  ],
+  "expected_generic_failures": [
+    "wrong matrix construction (off-by-one rows)",
+    "uses np.identity instead of np.eye"
+  ],
+  "source_inspiration": "Original — Tier-4 Toffoli decomposition. Tests whether models can reproduce the standard textbook decomposition (Nielsen-Chuang Fig 4.9)."
+}

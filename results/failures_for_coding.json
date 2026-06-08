@@ -1,0 +1,506 @@
+[
+  {
+    "cell_key": "pilot_002_biased_super|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_002_biased_super",
+    "tier": 2,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i ) starting from |0>^{\\u2297 n}, where the index i refers to [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef prepare_biased(probs: list[float]) -> QuantumCircuit:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state\n\n        bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i )\n\n    starting from |0>^{\\u2297 n}, where the index i refers to qubit i in standard Qiskit qubit ordering (qubit 0 is the least-significant bit of the resulting Statevector index).\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A QuantumCircuit on len(probs) qubits whose final state is the requested product state.\n    \"\"\"\n    num_qubits = len(probs)\n    circuit = QuantumCircuit(num_qubits)\n    for i, prob in enumerate(probs):\n        if prob != 0 and prob != 1:\n            theta = 2 * np.arcsin(np.sqrt(prob))\n            circuit.ry(theta, i)\n    return circuit\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Claude Haiku 4.5|t0.70|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    n = 3\n    \n    # QFT algorithm: for each qubit j from 0 to n-1\n    # 1. Apply H to qubit j\n    # 2. Apply controlled phase gates from qubits k > j to qubit j\n    # 3. Finally swap qubits to reverse order\n    \n    for j in range(n):\n        # Apply Hadamard gate to qubit j\n        qc.h(j)\n        \n        # Apply controlled phase gates\n        # For each qubit k > j, apply controlled phase gate\n        for k in range(j + 1, n):\n            # Phase angle: 2 * pi / 2^(k - j + 1)\n            angle = 2 * np.pi / (2 ** (k - j + 1))\n            qc.cp(angle, k, j)\n    \n    # Swap qubits to reverse their order\n    # This is necessary because the QFT algorithm produces qubits in reverse order\n    for i in range(n // 2):\n        qc.swap(i, n - 1 - i)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Claude Haiku 4.5|t0.70|s1",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    n = 3\n    \n    # QFT algorithm: apply H and controlled phase gates\n    for j in range(n):\n        # Apply Hadamard gate to qubit j\n        qc.h(j)\n        \n        # Apply controlled phase gates\n        for k in range(j + 1, n):\n            # Phase angle: 2*pi / 2^(k-j+1)\n            angle = 2 * np.pi / (2 ** (k - j + 1))\n            qc.cp(angle, k, j)\n    \n    # Apply SWAP gates to reverse the order of qubits\n    # Swap qubit 0 with qubit 2\n    qc.swap(0, 2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Claude Haiku 4.5|t0.70|s2",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3, name='QFT3')\n    \n    n = 3\n    \n    # QFT algorithm: process qubits in reverse order (from qubit n-1 down to 0)\n    for j in range(n):\n        # Apply Hadamard gate to qubit j\n        qc.h(j)\n        \n        # Apply controlled phase gates\n        for k in range(j + 1, n):\n            # Controlled phase gate with angle 2*pi / 2^(k-j+1)\n            angle = 2 * np.pi / (2 ** (k - j + 1))\n            qc.cp(angle, k, j)\n    \n    # Swap qubits to reverse the order\n    # After QFT algorithm, we need to swap qubit 0 with qubit 2\n    qc.swap(0, 2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|GPT-5.4 Mini|t0.00|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n\n    # QFT on qubit 0\n    qc.h(0)\n    qc.cp(np.pi / 2, 1, 0)\n    qc.cp(np.pi / 4, 2, 0)\n\n    # QFT on qubit 1\n    qc.h(1)\n    qc.cp(np.pi / 2, 2, 1)\n\n    # QFT on qubit 2\n    qc.h(2)\n\n    # Reverse qubit order to match standard QFT matrix\n    qc.swap(0, 2)\n\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|GPT-5.4 Mini|t0.70|s1",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(0)\n    qc.cp(np.pi / 2, 1, 0)\n    qc.cp(np.pi / 4, 2, 0)\n    qc.h(1)\n    qc.cp(np.pi / 2, 2, 1)\n    qc.h(2)\n    qc.swap(0, 2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Gemini 2.5 Flash-Lite|t0.00|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Gemini 2.5 Flash-Lite",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3, name=\"QFT3\")\n\n    # Apply Hadamard gates\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n\n    # Apply controlled-phase gates\n    # For qubit 0\n    qc.cp(np.pi / 2, 1, 0)  # Controlled-phase(pi/2) between qubit 1 and 0\n    qc.cp(np.pi / 4, 2, 0)  # Controlled-phase(pi/4) between qubit 2 and 0\n\n    # For qubit 1\n    qc.cp(np.pi / 2, 2, 1)  # Controlled-phase(pi/2) between qubit 2 and 1\n\n    # Apply SWAP gates to reverse the order of qubits\n    qc.swap(0, 2)\n\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Gemini 2.5 Flash-Lite|t0.70|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Gemini 2.5 Flash-Lite",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3, name=\"QFT3\")\n\n    # Apply H to the first qubit\n    qc.h(0)\n\n    # Apply controlled-phase rotations\n    qc.cp(np.pi / 2, 1, 0)  # Controlled-R2 (2*pi/4) from qubit 1 to qubit 0\n    qc.cp(np.pi / 4, 2, 0)  # Controlled-R3 (2*pi/8) from qubit 2 to qubit 0\n\n    # Apply H to the second qubit\n    qc.h(1)\n\n    # Apply controlled-phase rotations\n    qc.cp(np.pi / 2, 2, 1)  # Controlled-R2 (2*pi/4) from qubit 2 to qubit 1\n\n    # Apply H to the third qubit\n    qc.h(2)\n\n    # Swap qubits to get the correct output order\n    qc.swap(0, 2)\n\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Gemini 2.5 Flash-Lite|t0.70|s1",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Gemini 2.5 Flash-Lite",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    n = 3\n\n    # Apply H gate to each qubit\n    for i in range(n):\n        qc.h(i)\n\n    # Apply controlled-phase gates\n    for i in range(n):\n        for j in range(i + 1, n):\n            # The angle is 2*pi / 2^(j-i+1)\n            angle = np.pi / (2**(j - i + 1))\n            qc.cp(angle, j, i)\n\n    # Swap qubits to get the correct output order\n    qc.swap(0, 2)\n\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Gemini 2.5 Flash-Lite|t0.70|s2",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Gemini 2.5 Flash-Lite",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3, name=\"QFT3\")\n    n = 3\n\n    # Apply H gates\n    for i in range(n):\n        qc.h(i)\n\n    # Apply controlled-phase gates\n    for i in range(n):\n        for j in range(i + 1, n):\n            qc.cp(np.pi / (2**(j - i)), j, i)\n\n    # Apply SWAP gates\n    for i in range(n // 2):\n        qc.swap(i, n - 1 - i)\n\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Llama-3.3-70B|t0.70|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.cp(np.pi/2, 2, 1)\n    qc.h(1)\n    qc.cp(np.pi/4, 2, 1)\n    qc.cp(np.pi/2, 1, 0)\n    qc.h(0)\n    qc.cp(np.pi/8, 2, 1)\n    qc.cp(np.pi/4, 1, 0)\n    qc.cp(np.pi/2, 0, 2)\n    qc.swap(0, 2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    # Apply Hadamard gate to the most significant qubit (q2)\n    qc.h(2)\n    # Apply controlled-phase gate for pi/2\n    qc.cp(np.pi / 2, 2, 1)\n    # Apply Hadamard gate to the middle qubit (q1)\n    qc.h(1)\n    # Apply controlled-phase gate for pi/4\n    qc.cp(np.pi / 4, 2, 1)\n    # Apply controlled-phase gate for pi/2\n    qc.cp(np.pi / 2, 1, 0)\n    # Apply Hadamard gate to the least significant qubit (q0)\n    qc.h(0)\n    # Apply controlled-phase gate for pi/8\n    qc.cp(np.pi / 8, 2, 0)\n    # Apply controlled-phase gate for pi/4\n    qc.cp(np.pi / 4, 1, 0)\n    # Swap qubits to ensure correct ordering\n    qc.swap(0, 2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Llama-3.3-70B|t0.70|s2",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H gate on the most significant qubit\n    qc.h(2)\n    \n    # Apply controlled-phase gate with angle pi/2 between qubits 2 and 1\n    qc.cp(np.pi/2, 2, 1)\n    \n    # Apply H gate on qubit 1\n    qc.h(1)\n    \n    # Apply controlled-phase gate with angle pi/4 between qubits 2 and 1\n    qc.cp(np.pi/4, 2, 1)\n    \n    # Apply controlled-phase gate with angle pi between qubits 2 and 0\n    qc.cp(np.pi, 2, 0)\n    \n    # Apply controlled-phase gate with angle pi/2 between qubits 1 and 0\n    qc.cp(np.pi/2, 1, 0)\n    \n    # Apply H gate on qubit 0\n    qc.h(0)\n    \n    # Apply SWAP gates to reverse qubit order\n    qc.swap(2, 0)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Qwen2.5-Coder-32B|t0.00|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H gates to all qubits\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n    \n    # Apply controlled phase rotations\n    # For qubit 0 (LSB), control by qubit 1\n    qc.cp(np.pi/2, 1, 0)  # CPHASE(pi/2) from qubit 1 to qubit 0\n    \n    # For qubit 0, control by qubit 2\n    qc.cp(np.pi/4, 2, 0)  # CPHASE(pi/4) from qubit 2 to qubit 0\n    \n    # For qubit 1, control by qubit 2\n    qc.cp(np.pi/2, 2, 1)  # CPHASE(pi/2) from qubit 2 to qubit 1\n    \n    # Apply SWAP gates to reverse qubit order\n    qc.swap(0, 2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Qwen2.5-Coder-32B|t0.70|s0",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H gate to all qubits\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n    \n    # Apply controlled-phase gates\n    # C-P(2) from qubit 1 to qubit 0\n    qc.cp(np.pi/2, 1, 0)\n    \n    # C-P(4) from qubit 2 to qubit 0\n    qc.cp(np.pi/4, 2, 0)\n    \n    # C-P(2) from qubit 2 to qubit 1\n    qc.cp(np.pi/2, 2, 1)\n    \n    # Apply SWAP gates to reverse qubit order\n    qc.swap(0, 2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Qwen2.5-Coder-32B|t0.70|s1",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H gates to all qubits\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n    \n    # Apply controlled phase gates\n    # For qubit 0 (LSB), control by qubit 1\n    qc.cp(np.pi/2, 1, 0)  # CPhase(\u03c0/2) from qubit 1 to qubit 0\n    \n    # For qubit 0, control by qubit 2\n    qc.cp(np.pi/4, 2, 0)  # CPhase(\u03c0/4) from qubit 2 to qubit 0\n    \n    # For qubit 1, control by qubit 2\n    qc.cp(np.pi/2, 2, 1)  # CPhase(\u03c0/2) from qubit 2 to qubit 1\n    \n    # Apply SWAP gate to reverse qubit order (to match standard QFT convention)\n    qc.swap(0, 2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_004_qft3|Qwen2.5-Coder-32B|t0.70|s2",
+    "prompt_id": "pilot_004_qft3",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits. The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>, [...]",
+    "generated_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H gates to all qubits\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n    \n    # Apply controlled phase rotations\n    # For qubit 1 (middle qubit), control on qubit 2\n    qc.cp(np.pi/2, 2, 1)  # CPhase(pi/2) from qubit 2 to qubit 1\n    \n    # For qubit 0 (least significant qubit), control on qubit 2\n    qc.cp(np.pi/4, 2, 0)  # CPhase(pi/4) from qubit 2 to qubit 0\n    \n    # For qubit 0 (least significant qubit), control on qubit 1\n    qc.cp(np.pi/2, 1, 0)  # CPhase(pi/2) from qubit 1 to qubit 0\n    \n    # Apply SWAP gate to reverse qubit order\n    qc.swap(0, 2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Claude Haiku 4.5|t0.00|s0",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply controlled-Z gate with all three qubits\n    # We can implement this using a CCX (Toffoli) gate combined with single qubit gates\n    # A phase flip on |111> can be achieved with a multi-controlled Z gate\n    \n    # Method: Use CCX gates and single qubit gates to create a controlled-Z effect\n    # When all three qubits are |1>, we want to apply a phase of -1\n    \n    # Apply X gates to convert |111> control to |000> (for standard CCX)\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    # Apply a phase gate (Z) to one qubit, controlled by the other two\n    # We use: controlled phase = controlled Z\n    # CCX flips the target when both controls are 1\n    # To get a phase flip, we use Z on one qubit controlled by the other two\n    \n    # Actually, simpler approach: use CCZ which is a 3-qubit gate\n    # CCZ applies Z to target when both controls are 1\n    # We can build CCZ from CCX gates\n    \n    qc.x(2)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    qc.x(2)\n    \n    # Now undo the initial X gates\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Llama-3.3-70B|t0.00|s0",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Llama-3.3-70B|t0.70|s0",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Llama-3.3-70B|t0.70|s2",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    circuit = QuantumCircuit(3)\n    circuit.ccx(0, 1, 2)  # CNOT controlled by qubits 0 and 1\n    circuit.x(2)  # apply X gate to qubit 2\n    circuit.ccx(0, 1, 2)  # CNOT controlled by qubits 0 and 1\n    circuit.x(2)  # apply X gate to qubit 2\n    circuit.z(2)  # apply Z gate to qubit 2\n    return circuit\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Qwen2.5-Coder-32B|t0.00|s0",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gates to all qubits to map |111> to |000>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    # Apply controlled-Z gate on qubits 0, 1, 2 (controlled by all three being 0)\n    # This is equivalent to applying Z gate when all qubits are 0\n    # We can implement this using CCZ gate (which is a 3-qubit controlled-Z)\n    qc.ccx(0, 1, 2)\n    qc.z(2)\n    qc.ccx(0, 1, 2)\n    \n    # Apply X gates back to map |000> back to |111>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_006_phase_oracle|Qwen2.5-Coder-32B|t0.70|s0",
+    "prompt_id": "pilot_006_phase_oracle",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal: diag(1, 1, 1, 1, 1, 1, 1, -1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply Z gate to qubit 2 (MSB) when all three qubits are in state |111>\n    # This is equivalent to applying a controlled-Z gate with controls on qubits 0, 1, and target on qubit 2\n    # But since we can't directly create a 3-qubit controlled Z, we use the decomposition:\n    # CCZ = H * CNOT * H * CNOT * H\n    \n    # Method: Use CCZ gate (controlled-controlled-Z) on qubits 0, 1, 2\n    # Since we want to flip phase of |111>, we apply Z gate to qubit 2 when qubits 0 and 1 are both 1\n    # We can implement this using a sequence of CNOTs and T gates\n    \n    # Better approach: Use CCZ gate directly via decomposition\n    # CCZ(q0, q1, q2) = H(q2) * CNOT(q1, q2) * Tdg(q2) * CNOT(q0, q2) * T(q2) * CNOT(q1, q2) * Tdg(q2) * CNOT(q0, q2) * T(q2) * CNOT(q1, q2) * H(q2)\n    \n    # Actually, let's use the simpler approach:\n    # We need to apply Z gate to qubit 2 when qubits 0 and 1 are both 1\n    # This is equivalent to CCZ(0, 1, 2)\n    \n    # Implement CCZ using Toffoli gate and Hadamard\n    # CCZ = H * CNOT * H * CNOT * H on qubit 2, with controls on qubit 0 and 1\n    \n    # Use the fact that CCZ can be implemented as:\n    # H(q2) * CX(q1,q2) * Tdg(q2) * CX(q0,q2) * T(q2) * CX(q1,q2) * Tdg(q2) * CX(q0,q2) * T(q2) * CX(q1,q2) * H(q2)\n    \n    # Simpler implementation:\n    # Apply Toffoli gate with controls on q0 and q1, target on q2\n    qc.ccx(0, 1, 2)\n    \n    # Apply Z gate to qubit 2 (this will be applied only when qubits 0 and 1 are both 1)\n    # But we want to apply Z gate conditionally, so we use the fact that Z = S*S\n    # Actually, let's reconsider the problem more carefully\n    \n    # Let me implement it correctly:\n    # The circuit should apply -1 to |111> state and +1 to all others\n    # This means we want a phase flip on |111>\n    # We can do this by applying Z gate to qubit 2 when qubits 0 and 1 are both 1\n    \n    # Using Toffoli gate to control Z gate:\n    # Apply Toffoli gate with q0, q1 as controls, q2 as target\n    # But we want to apply Z gate (which is equivalent to applying S*S to qubit 2)\n    # Actually, we can just apply a Z gate to qubit 2, but we want it conditional\n    \n    # Correct approach: We want a phase flip for |111>, which means we want to apply \n    # a controlled-phase gate. But we must make sure it's only applied when qubits 0,1,2 are all 1\n    \n    # Better approach: We can use the fact that we want to apply Z gate to qubit 2 when qubits 0,1 are both 1\n    # We can do this by using a sequence of CNOTs and T gates to implement the controlled-Z\n    \n    # For a controlled-Z gate with controls on q0 and q1, target q2:\n    # We'll use the standard decomposition:\n    qc.h(2)  # Apply H to target qubit\n    qc.ccx(0, 1, 2)  # Apply CCNOT (Toffoli) with controls q0,q1, target q2\n    qc.h(2)  # Apply H to target qubit\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Claude Haiku 4.5|t0.70|s2",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # We need to apply a phase flip (Z gate) only to the |010> state\n    # |010> means q0=0, q1=1, q2=0 (in LSB convention)\n    # \n    # Strategy: Use X gates to flip qubits so the target state becomes |111>,\n    # apply a multi-controlled Z gate (or equivalently CZ gates), then flip back.\n    # \n    # Or simpler: use X gates to map |010> to |101>, apply controlled-Z operations,\n    # then map back.\n    #\n    # Actually, the simplest approach using primitive gates:\n    # - X on q0 (flip q0: 0->1)\n    # - X on q2 (flip q2: 0->1)\n    # This maps |010> to |101>\n    # - Apply CZ between q1 and q2 (controls on q1=1, q2=1)\n    # - X on q0 and q2 again to map back\n    #\n    # Better approach: apply Z gate controlled by q1 being 1 and q0,q2 being 0\n    # Using X gates to handle the \"being 0\" conditions:\n    # X on q0, X on q2 (now |010> -> |101>)\n    # CCZ(q0, q1, q2) or multiple CZ gates\n    # X on q0, X on q2 (map back)\n    \n    # Flip q0 and q2 so that |010> becomes |101>\n    qc.x(0)\n    qc.x(2)\n    \n    # Now apply a Toffoli-like phase: apply CZ with q1,q2 as controls\n    # A CCZ (controlled-controlled-Z) would work, but we use CZ gates\n    # Actually we need: apply Z only when q0=1, q1=1, q2=1\n    # Using CX and CZ gates to build CCZ:\n    # CX(q1, q2)\n    # CZ(q0, q2) \n    # CX(q1, q2)\n    # This implements a phase flip when q0=1 and q1=1\n    \n    qc.cx(1, 2)\n    qc.cz(0, 2)\n    qc.cx(1, 2)\n    \n    # Map back: flip q0 and q2 again\n    qc.x(0)\n    qc.x(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Claude Opus 4.7|t0.00|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Claude Opus 4.7",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # Flip sign of |010>: q0=0, q1=1, q2=0\n    # X on q0 and q2 to map |010> -> |111>, then apply CCZ, then undo\n    qc.x(0)\n    qc.x(2)\n    # CCZ decomposition using H and CCX (Toffoli), but Toffoli is a library shortcut.\n    # Decompose CCZ into primitive gates (h, cx, t, tdg)\n    # CCZ = H_target * CCX * H_target, with target = q2\n    # Standard CCX decomposition (Nielsen & Chuang):\n    qc.h(2)\n    # CCX(0,1,2):\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(0, 1)\n    qc.h(2)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    # close the H sandwich for CCZ\n    qc.h(2)\n    qc.h(2)\n    # undo X gates\n    qc.x(0)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Claude Opus 4.7|t0.70|s2",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Claude Opus 4.7",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # Flip sign of |010>: q0=0, q1=1, q2=0\n    # Apply X to q0 and q2 so that |010> -> |111>, then apply CCZ, then undo\n    qc.x(0)\n    qc.x(2)\n    # CCZ decomposition using H and CCX (Toffoli), but we need primitive gates only\n    # CCZ = H(target) CCX H(target)\n    # Decompose CCX into primitive gates (CX, T, T\u2020, H)\n    qc.h(2)\n    # Toffoli with controls q0,q1 and target q2\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    qc.h(2)\n    # End of Toffoli\n    qc.h(2)\n    qc.x(0)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|GPT-5.4 Mini|t0.00|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.x(1)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    qc.x(1)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|GPT-5.4 Mini|t0.70|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.x(1)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    qc.x(1)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|GPT-5.4 Mini|t0.70|s1",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.x(1)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    qc.x(1)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Gemini 2.5 Flash|t0.70|s2",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Gemini 2.5 Flash",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n\n    # To flip the sign of |010>, we need to apply a Z gate controlled by |010>.\n    # This means q0=0, q1=1, q2=0.\n    # We can achieve this by:\n    # 1. NOT q0 (so it becomes 1 if it was 0)\n    # 2. NOT q2 (so it becomes 1 if it was 0)\n    # 3. Apply a Toffoli gate (CCZ) with q0 and q2 as controls, and q1 as target.\n    #    However, Qiskit's Toffoli is a CCNOT. We need a CCZ.\n    #    A CCZ can be constructed using CNOT and H gates, or by using a CZ controlled by two qubits.\n    #    Alternatively, we can use a multi-controlled Z gate if available, but the problem\n    #    specifies \"primitive gates only\".\n    #\n    # Let's consider the state |q2 q1 q0>. We want to flip the phase of |010>.\n    # This means q2=0, q1=1, q0=0.\n    #\n    # A standard approach for a multi-controlled Z gate where some controls are 0:\n    # 1. Invert the qubits that should be 0.\n    # 2. Apply a multi-controlled Z gate.\n    # 3. Invert the qubits back.\n\n    # Invert q0 and q2 because we want them to be 0 for the control.\n    qc.x(0) # q0 becomes 1 if it was 0\n    qc.x(2) # q2 becomes 1 if it was 0\n\n    # Now, if the input state was |010>, it's now |111>.\n    # We want to apply a Z gate to q1 when q0 and q2 are 1 (after the X gates).\n    # This is equivalent to a CCZ gate on q0, q2, q1.\n    # Qiskit's standard `ccz` or `mcz` is not a primitive gate.\n    # We need to construct a CCZ using CNOT, H, and primitive gates.\n\n    # A CCZ(c1, c2, t) can be implemented as:\n    # H t\n    # CNOT c2 t\n    # H t\n    # CNOT c1 t\n    # H t\n    # CNOT c2 t\n    # H t\n    # CNOT c1 t\n    # H t\n    # This is for a standard CCZ, but we need a controlled Z.\n\n    # Let's use the definition of a multi-controlled Z gate using CNOTs and H gates.\n    # A CCZ gate (controlled by q0, q2 on q1) is equivalent to:\n    # H q1\n    # Toffoli(q0, q2, q1) (i.e., CCNOT)\n    # H q1\n\n    qc.h(1)\n    # Now apply a Toffoli (CCNOT) with q0 and q2 as controls, and q1 as target.\n    # The Toffoli gate flips q1 if both q0 and q2 are 1.\n    # After the X gates, if the original state was |010>, it became |111>.\n    # So q0=1, q1=1, q2=1.\n    # The Toffoli (q0, q2, q1) will flip q1. So |111> -> |101>.\n    # This is not what we want. We want to flip the phase of the original |010>.\n\n    # Let's rethink the CCZ construction for specific controls.\n    # We want to apply Z to q1 if q0 is 0 AND q2 is 0.\n    #\n    # The standard way to get a multi-controlled Z gate where controls can be 0 or 1:\n    # 1. For each control qubit that should be 0, apply an X gate.\n    # 2. Apply a multi-controlled Z gate (all controls now effectively 1).\n    # 3. For each control qubit that was inverted, apply an X gate again.\n\n    # So, we want Z on q1 when q0=0 and q2=0.\n    # 1. Invert q0 and q2.\n    qc.x(0)\n    qc.x(2)\n\n    # Now, if the original state was |010>, q0 is now 1, q1 is 1, q2 is 1.\n    # If the original state was |110>, q0 is now 0, q1 is 1, q2 is 1.\n    # We need to apply a Z gate to q1 if q0 is 1 AND q2 is 1 (after the X gates).\n    # This is a CCZ controlled by q0 and q2, targeting q1.\n\n    # To implement CCZ(q0, q2, q1) using primitive gates (CNOT, H, T, Tdg, S, Sdg, X, Y, Z, RZ, RX, RY, U1, U2, U3, etc.)\n    # Qiskit's `QuantumCircuit.ccz` is available, but the problem states \"primitive gates only\".\n    # A common way to implement CCZ(c1, c2, target) is:\n    # H target\n    # CNOT c2 target\n    # T target\n    # CNOT c1 target\n    # Tdg target\n    # CNOT c2 target\n    # T target\n    # CNOT c1 target\n    # Tdg target\n    # H target\n    # This is for a general C^2Z gate.\n\n    # Let's use a more direct decomposition of CCZ using CNOT and Z gates (or H and CNOT).\n    # A C^nZ gate can be built from C^n-1X and H gates.\n    # C^2Z(c1, c2, t) = H t . C^2X(c1, c2, t) . H t\n\n    # So, we need to implement C^2X (Toffoli) with q0, q2 as controls and q1 as target.\n    # Qiskit's `ccx` (Toffoli) is a primitive gate in many contexts, but if we strictly interpret\n    # \"primitive gates\" as single-qubit gates and CNOT, then we need to decompose Toffoli.\n    # The problem implies we can use Toffoli directly by saying \"no library shortcuts\" but\n    # then lists `diag(1, 1, -1, 1, 1, 1, 1, 1)` which is a specific phase flip.\n\n    # Let's assume Toffoli (ccx) is considered primitive enough for this problem context\n    # since it's a fundamental 3-qubit gate. If not, we'd need to decompose Toffoli.\n\n    # Using H and CCX for CCZ(q0, q2, q1):\n    qc.h(1)\n    qc.ccx(0, 2, 1) # Toffoli with q0, q2 controls and q1 target\n    qc.h(1)\n\n    # 3. Invert q0 and q2 back.\n    qc.x(0)\n    qc.x(2)\n\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Llama-3.3-70B|t0.00|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Llama-3.3-70B|t0.70|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.x(1)\n    qc.ccx(0, 1, 2)\n    qc.x(1)\n    qc.x(2)\n    qc.ccx(0, 1, 2)\n    qc.x(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Llama-3.3-70B|t0.70|s2",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.cx(1, 2)\n    qc.x(2)\n    qc.cx(0, 2)\n    qc.x(2)\n    qc.z(2)\n    qc.x(2)\n    qc.cx(0, 2)\n    qc.x(2)\n    qc.cx(1, 2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Qwen2.5-Coder-32B|t0.00|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gate to qubit 0 to flip it from 0 to 1\n    qc.x(0)\n    \n    # Apply X gate to qubit 2 to flip it from 0 to 1\n    qc.x(2)\n    \n    # Apply controlled-Z gate between qubit 0 and qubit 1\n    # This will apply a phase flip when both qubits are 1\n    qc.cz(0, 1)\n    \n    # Apply X gate to qubit 2 to return it to 0\n    qc.x(2)\n    \n    # Apply X gate to qubit 0 to return it to 0\n    qc.x(0)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Qwen2.5-Coder-32B|t0.70|s0",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gate to qubit 0 to flip it from 0 to 1\n    qc.x(0)\n    \n    # Apply X gate to qubit 2 to flip it from 0 to 1\n    qc.x(2)\n    \n    # Apply controlled-Z gate between qubit 1 and qubit 0\n    # This will apply a phase flip when both qubits are 1\n    qc.cz(1, 0)\n    \n    # Apply X gate to qubit 2 to flip it back to 0\n    qc.x(2)\n    \n    # Apply X gate to qubit 0 to flip it back to 0\n    qc.x(0)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Qwen2.5-Coder-32B|t0.70|s1",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gate to qubit 0 to flip it from 0 to 1\n    qc.x(0)\n    \n    # Apply X gate to qubit 2 to flip it from 0 to 1\n    qc.x(2)\n    \n    # Apply Z gate to qubit 1 to flip the sign\n    qc.z(1)\n    \n    # Apply X gate to qubit 2 to flip it back from 1 to 0\n    qc.x(2)\n    \n    # Apply X gate to qubit 0 to flip it back from 1 to 0\n    qc.x(0)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_009_phase_flip_010|Qwen2.5-Coder-32B|t0.70|s2",
+    "prompt_id": "pilot_009_phase_flip_010",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal: diag(1, 1, -1, 1, 1, 1, 1, 1) in Qiskit's standard qubit [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gate to qubit 0 to flip it from 0 to 1\n    qc.x(0)\n    \n    # Apply X gate to qubit 2 to flip it from 0 to 1\n    qc.x(2)\n    \n    # Apply controlled-Z gate with qubit 0 as control and qubit 1 as target\n    # This will apply a phase flip when both qubits are 1\n    qc.cz(0, 1)\n    \n    # Apply X gate to qubit 2 to flip it back from 1 to 0\n    qc.x(2)\n    \n    # Apply X gate to qubit 0 to flip it back from 1 to 0\n    qc.x(0)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Claude Haiku 4.5|t0.00|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3, name='Toffoli')\n    \n    # H on target qubit\n    qc.h(2)\n    \n    # T on target\n    qc.t(2)\n    \n    # CNOT: control=1, target=2\n    qc.cx(1, 2)\n    \n    # T-dagger on target\n    qc.tdg(2)\n    \n    # CNOT: control=0, target=2\n    qc.cx(0, 2)\n    \n    # T on target\n    qc.t(2)\n    \n    # CNOT: control=1, target=2\n    qc.cx(1, 2)\n    \n    # T-dagger on target\n    qc.tdg(2)\n    \n    # CNOT: control=0, target=1\n    qc.cx(0, 1)\n    \n    # T-dagger on qubit 1\n    qc.tdg(1)\n    \n    # CNOT: control=0, target=1\n    qc.cx(0, 1)\n    \n    # T on qubit 0\n    qc.t(0)\n    \n    # T on qubit 1\n    qc.t(1)\n    \n    # H on target qubit\n    qc.h(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Claude Haiku 4.5|t0.70|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # H on target qubit\n    qc.h(2)\n    \n    # T on target\n    qc.t(2)\n    \n    # CNOT: control=1, target=2\n    qc.cx(1, 2)\n    \n    # T-dagger on target\n    qc.tdg(2)\n    \n    # CNOT: control=0, target=2\n    qc.cx(0, 2)\n    \n    # T on target\n    qc.t(2)\n    \n    # CNOT: control=1, target=2\n    qc.cx(1, 2)\n    \n    # T-dagger on target\n    qc.tdg(2)\n    \n    # CNOT: control=0, target=1\n    qc.cx(0, 1)\n    \n    # T-dagger on control 1\n    qc.tdg(1)\n    \n    # CNOT: control=0, target=1\n    qc.cx(0, 1)\n    \n    # T on qubit 0\n    qc.t(0)\n    \n    # T on qubit 1\n    qc.t(1)\n    \n    # H on target qubit\n    qc.h(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Claude Haiku 4.5|t0.70|s1",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3, name='Toffoli')\n    \n    # H gate on target qubit\n    qc.h(2)\n    \n    # T gate on target\n    qc.t(2)\n    \n    # CNOT with control=1, target=2\n    qc.cx(1, 2)\n    \n    # T-dagger on target\n    qc.tdg(2)\n    \n    # CNOT with control=0, target=2\n    qc.cx(0, 2)\n    \n    # T gate on target\n    qc.t(2)\n    \n    # CNOT with control=1, target=2\n    qc.cx(1, 2)\n    \n    # T-dagger on target\n    qc.tdg(2)\n    \n    # T gate on qubit 1\n    qc.t(1)\n    \n    # T-dagger on qubit 0\n    qc.tdg(0)\n    \n    # CNOT with control=0, target=1\n    qc.cx(0, 1)\n    \n    # T gate on qubit 0\n    qc.t(0)\n    \n    # T-dagger on qubit 1\n    qc.tdg(1)\n    \n    # CNOT with control=0, target=1\n    qc.cx(0, 1)\n    \n    # H gate on target qubit\n    qc.h(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|GPT-5.4 Mini|t0.00|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubits 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.t(0)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(0, 1)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.tdg(2)\n    qc.cx(0, 1)\n    qc.h(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|GPT-5.4 Mini|t0.70|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubits 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.t(0)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.tdg(2)\n    qc.cx(0, 1)\n    qc.h(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|GPT-5.4 Mini|t0.70|s1",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "GPT-5.4 Mini",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubits 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.t(0)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(0, 2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 1)\n    qc.t(1)\n    qc.tdg(0)\n    qc.cx(0, 1)\n    qc.cx(0, 2)\n    qc.h(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Llama-3.3-70B|t0.00|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.cx(0, 2)\n    qc.tdg(2)\n    qc.cx(1, 2)\n    qc.t(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.h(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Llama-3.3-70B|t0.70|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.cx(0, 2)\n    qc.tdg(2)\n    qc.cx(1, 2)\n    qc.t(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.h(2)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)  # Hadamard on q2\n    qc.cx(0, 2)  # CNOT from q0 to q2\n    qc.tdg(2)  # T-dagger on q2\n    qc.cx(1, 2)  # CNOT from q1 to q2\n    qc.t(2)  # T on q2\n    qc.cx(0, 2)  # CNOT from q0 to q2\n    qc.tdg(2)  # T-dagger on q2\n    qc.cx(1, 2)  # CNOT from q1 to q2\n    qc.t(2)  # T on q2\n    qc.cx(0, 1)  # CNOT from q0 to q1\n    qc.t(0)  # T on q0\n    qc.tdg(1)  # T-dagger on q1\n    qc.cx(0, 1)  # CNOT from q0 to q1\n    qc.t(0)  # T on q0\n    qc.t(1)  # T on q1\n    qc.h(2)  # Hadamard on q2\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Llama-3.3-70B|t0.70|s2",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)  # Apply H to q2\n    qc.cx(0, 2)  # CNOT with control on q0 and target on q2\n    qc.tdg(2)  # Apply T-dagger to q2\n    qc.cx(1, 2)  # CNOT with control on q1 and target on q2\n    qc.t(2)  # Apply T to q2\n    qc.cx(0, 2)  # CNOT with control on q0 and target on q2\n    qc.t(2)  # Apply T to q2\n    qc.cx(1, 2)  # CNOT with control on q1 and target on q2\n    qc.tdg(2)  # Apply T-dagger to q2\n    qc.cx(0, 2)  # CNOT with control on q0 and target on q2\n    qc.h(2)  # Apply H to q2\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Qwen2.5-Coder-32B|t0.00|s0",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H to target qubit (qubit 2)\n    qc.h(2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply H to target qubit (qubit 2)\n    qc.h(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_010_toffoli_decomp|Qwen2.5-Coder-32B|t0.70|s2",
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "tier": 4,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef toffoli_from_primitives() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose overall unitary equals the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2 \u2014 using ONLY 1-qubit gates (H, T, T-dagger, S, etc.) and 2-qubit CNOT gates. Do not use qc.ccx, qc.mcx, or any 3-qubit gate.\n\n    The standard 6-CNOT Toffoli decomposition uses H on q2, then a sequence of T/T-dagger gates interleaved with CNOTs across all three qubits, ending with H on q2.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply H to target qubit (qubit 2)\n    qc.h(2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply T-dagger to qubit 2\n    qc.tdg(2)\n    \n    # CNOT from qubit 1 to qubit 2\n    qc.cx(1, 2)\n    \n    # Apply T to qubit 2\n    qc.t(2)\n    \n    # CNOT from qubit 0 to qubit 2\n    qc.cx(0, 2)\n    \n    # Apply H to target qubit (qubit 2)\n    qc.h(2)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_011_grover2_mark10|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_011_grover2_mark10",
+    "tier": 5,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space. Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only \u2014 no Grover library shortcuts.\n    \"\"\"\n    circuit = QuantumCircuit(2, name='grover')\n\n    # Prepare uniform superposition\n    circuit.h(0)\n    circuit.h(1)\n\n    # Apply oracle\n    circuit.x(0)\n    circuit.x(1)\n    circuit.cz(0, 1)\n    circuit.x(0)\n    circuit.x(1)\n\n    # Apply diffusion operator\n    circuit.h(0)\n    circuit.h(1)\n    circuit.x(0)\n    circuit.x(1)\n    circuit.cz(0, 1)\n    circuit.x(0)\n    circuit.x(1)\n    circuit.h(0)\n    circuit.h(1)\n\n    return circuit\n"
+  },
+  {
+    "cell_key": "pilot_011_grover2_mark10|Llama-3.3-70B|t0.70|s2",
+    "prompt_id": "pilot_011_grover2_mark10",
+    "tier": 5,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space. Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = [...]",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only \u2014 no Grover library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    \n    # Prepare uniform superposition\n    qc.h(0)\n    qc.h(1)\n    \n    # Apply the oracle\n    qc.barrier()\n    qc.x(0)\n    qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0)\n    qc.x(1)\n    \n    # Apply the diffusion operator\n    qc.barrier()\n    qc.h(0)\n    qc.h(1)\n    qc.x(0)\n    qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0)\n    qc.x(1)\n    qc.h(0)\n    qc.h(1)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Claude Haiku 4.5|t0.00|s0",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2, name='Phi-')\n    \n    # Apply X gate to qubit 1 to get (|00> - |10>) / sqrt(2)\n    qc.x(1)\n    \n    # Apply Hadamard to qubit 0 to create superposition\n    qc.h(0)\n    \n    # Apply CNOT with qubit 0 as control and qubit 1 as target\n    # This creates the entanglement\n    qc.cx(0, 1)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Claude Haiku 4.5|t0.70|s0",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2, name='|Phi->')\n    \n    # Apply Hadamard to first qubit to get (|0> + |1>) / sqrt(2) on qubit 0\n    qc.h(0)\n    \n    # Apply X gate to second qubit to flip it\n    qc.x(1)\n    \n    # Apply controlled-NOT with qubit 0 as control and qubit 1 as target\n    # This entangles the qubits\n    qc.cx(0, 1)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Claude Haiku 4.5|t0.70|s1",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Claude Haiku 4.5",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2, name='Phi-')\n    \n    # Apply X gate to qubit 1 to get |01>\n    qc.x(1)\n    \n    # Apply Hadamard to qubit 0\n    qc.h(0)\n    \n    # Apply CNOT with control=0, target=1\n    qc.cx(0, 1)\n    \n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Llama-3.3-70B|t0.00|s0",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\nimport math\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.x(0)\n    qc.h(0)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Llama-3.3-70B|t0.70|s0",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\nimport math\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.x(0)\n    qc.h(0)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Llama-3.3-70B|t0.70|s1",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\nimport math\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.x(0)\n    qc.cx(0, 1)\n    qc.x(0)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Llama-3.3-70B|t0.70|s2",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Llama-3.3-70B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\nimport math\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    circuit = QuantumCircuit(2)\n    circuit.h(0)\n    circuit.cx(0, 1)\n    circuit.x(0)\n    circuit.cx(0, 1)\n    circuit.x(0)\n    return circuit\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Qwen2.5-Coder-32B|t0.00|s0",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.x(1)\n    qc.cx(0, 1)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Qwen2.5-Coder-32B|t0.70|s0",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.x(1)\n    qc.cx(0, 1)\n    return qc\n"
+  },
+  {
+    "cell_key": "pilot_012_bell_phi_minus|Qwen2.5-Coder-32B|t0.70|s2",
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "tier": 3,
+    "model": "Qwen2.5-Coder-32B",
+    "quantum_task": "Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state |Phi-> = (|00> - |11>) / sqrt(2) in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.",
+    "generated_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.x(1)\n    qc.cx(0, 1)\n    return qc\n"
+  }
+]

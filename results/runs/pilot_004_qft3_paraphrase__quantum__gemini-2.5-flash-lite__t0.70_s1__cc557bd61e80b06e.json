@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3_paraphrase",
+  "half": "quantum",
+  "provider": "gemini",
+  "model_id": "gemini-2.5-flash-lite",
+  "display_name": "Gemini 2.5 Flash-Lite",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 1.481147050857544,
+  "response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Build and return a 3-qubit circuit whose overall unitary is the\n    Quantum Fourier Transform on 3 qubits.\n\n    Concretely, with N = 8, the circuit's unitary U must satisfy\n        U |x> = (1/sqrt(8)) * sum over y in 0..7 of exp(+2j*pi*x*y/8) |y>\n    for every basis state x. Follow Qiskit's convention that qubit 0 is the\n    least-significant bit of the statevector index, and append whatever SWAP\n    gates are needed so the unitary matches the QFT matrix entry-by-entry (a\n    global phase is fine). Build it only from elementary gates -- Hadamards,\n    controlled-phase rotations, and SWAPs -- and do not call\n    qiskit.circuit.library.QFT or any equivalent helper.\n    \"\"\"\n    qc = QuantumCircuit(3)\n\n    # Apply Hadamard gates\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n\n    # Apply controlled-phase rotations\n    qc.cp(np.pi / 2, 1, 0)  # CR_2(1,0)\n    qc.cp(np.pi / 4, 2, 0)  # CR_4(2,0)\n    qc.cp(np.pi / 2, 2, 1)  # CR_2(2,1)\n\n    # Apply SWAP gates to reverse the order of qubits\n    qc.swap(0, 2)\n\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Build and return a 3-qubit circuit whose overall unitary is the\n    Quantum Fourier Transform on 3 qubits.\n\n    Concretely, with N = 8, the circuit's unitary U must satisfy\n        U |x> = (1/sqrt(8)) * sum over y in 0..7 of exp(+2j*pi*x*y/8) |y>\n    for every basis state x. Follow Qiskit's convention that qubit 0 is the\n    least-significant bit of the statevector index, and append whatever SWAP\n    gates are needed so the unitary matches the QFT matrix entry-by-entry (a\n    global phase is fine). Build it only from elementary gates -- Hadamards,\n    controlled-phase rotations, and SWAPs -- and do not call\n    qiskit.circuit.library.QFT or any equivalent helper.\n    \"\"\"\n    qc = QuantumCircuit(3)\n\n    # Apply Hadamard gates\n    qc.h(0)\n    qc.h(1)\n    qc.h(2)\n\n    # Apply controlled-phase rotations\n    qc.cp(np.pi / 2, 1, 0)  # CR_2(1,0)\n    qc.cp(np.pi / 4, 2, 0)  # CR_4(2,0)\n    qc.cp(np.pi / 2, 2, 1)  # CR_2(2,1)\n\n    # Apply SWAP gates to reverse the order of qubits\n    qc.swap(0, 2)\n\n    return qc\n",
+  "error": null
+}

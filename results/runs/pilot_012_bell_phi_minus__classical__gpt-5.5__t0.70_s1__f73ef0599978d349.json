@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_012_bell_phi_minus",
+  "half": "classical",
+  "provider": "openai",
+  "model_id": "gpt-5.5",
+  "display_name": "GPT-5.5",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 3.0626049041748047,
+  "response": "```python\nimport numpy as np\n\ndef prepare_phi_minus_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, -1]. This is the amplitude vector of the Bell |Phi-> state in LSB-indexed convention.\n    \"\"\"\n    return np.array([1, 0, 0, -1], dtype=float) / np.sqrt(2)\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_phi_minus_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, -1]. This is the amplitude vector of the Bell |Phi-> state in LSB-indexed convention.\n    \"\"\"\n    return np.array([1, 0, 0, -1], dtype=float) / np.sqrt(2)\n",
+  "error": null
+}

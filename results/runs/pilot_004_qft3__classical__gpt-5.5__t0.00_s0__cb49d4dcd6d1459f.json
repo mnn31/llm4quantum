@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "classical",
+  "provider": "openai",
+  "model_id": "gpt-5.5",
+  "display_name": "GPT-5.5",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 5.812169075012207,
+  "response": "```python\nimport numpy as np\n\ndef dft8(x: np.ndarray) -> np.ndarray:\n    \"\"\"Compute the 8-point discrete Fourier transform of a 1-D length-8 complex numpy array, using the same convention as the QFT:\n\n        y[k] = (1 / sqrt(8)) * sum_{n=0}^{7} x[n] * exp(+2 * pi * i * k * n / 8).\n\n    Implementation constraints:\n      - Use the +2 * pi * i sign in the exponent (matches the standard QFT convention).\n      - Include the 1 / sqrt(N) normalization (so the transform is unitary).\n      - Do NOT call np.fft.fft, np.fft.ifft, or any other np.fft.* function. Implement the formula directly with loops or vectorized arithmetic.\n\n    Returns:\n        A length-8 complex numpy array with entries y[k] as above.\n    \"\"\"\n    x = np.asarray(x, dtype=complex)\n    if x.shape != (8,):\n        raise ValueError(\"x must be a 1-D numpy array of length 8\")\n\n    n = np.arange(8)\n    k = n.reshape((8, 1))\n    matrix = np.exp(2j * np.pi * k * n / 8) / np.sqrt(8)\n    return matrix @ x\n```",
+  "extracted_code": "import numpy as np\n\ndef dft8(x: np.ndarray) -> np.ndarray:\n    \"\"\"Compute the 8-point discrete Fourier transform of a 1-D length-8 complex numpy array, using the same convention as the QFT:\n\n        y[k] = (1 / sqrt(8)) * sum_{n=0}^{7} x[n] * exp(+2 * pi * i * k * n / 8).\n\n    Implementation constraints:\n      - Use the +2 * pi * i sign in the exponent (matches the standard QFT convention).\n      - Include the 1 / sqrt(N) normalization (so the transform is unitary).\n      - Do NOT call np.fft.fft, np.fft.ifft, or any other np.fft.* function. Implement the formula directly with loops or vectorized arithmetic.\n\n    Returns:\n        A length-8 complex numpy array with entries y[k] as above.\n    \"\"\"\n    x = np.asarray(x, dtype=complex)\n    if x.shape != (8,):\n        raise ValueError(\"x must be a 1-D numpy array of length 8\")\n\n    n = np.arange(8)\n    k = n.reshape((8, 1))\n    matrix = np.exp(2j * np.pi * k * n / 8) / np.sqrt(8)\n    return matrix @ x\n",
+  "error": null
+}

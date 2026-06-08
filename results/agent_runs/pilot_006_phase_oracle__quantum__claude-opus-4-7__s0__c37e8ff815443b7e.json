@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "quantum",
+  "model": "Claude Opus 4.7",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is diag(1,1,1,1,1,1,1,-1).\"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is diag(1,1,1,1,1,1,1,-1).\"\"\"\n    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    return qc\n```"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "quantum",
+  "model": "Claude Opus 4.7",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\"\"\"\n    qc = QuantumCircuit(3)\n    # Apply QFT with Qiskit little-endian convention\n    # Standard textbook QFT acts on q2 first (MSB), then q1, q0\n    qc.h(2)\n    qc.cp(np.pi / 2, 1, 2)\n    qc.cp(np.pi / 4, 0, 2)\n    qc.h(1)\n    qc.cp(np.pi / 2, 0, 1)\n    qc.h(0)\n    qc.swap(0, 2)\n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\"\"\"\n    qc = QuantumCircuit(3)\n    # Apply QFT with Qiskit little-endian convention\n    # Standard textbook QFT acts on q2 first (MSB), then q1, q0\n    qc.h(2)\n    qc.cp(np.pi / 2, 1, 2)\n    qc.cp(np.pi / 4, 0, 2)\n    qc.h(1)\n    qc.cp(np.pi / 2, 0, 1)\n    qc.h(0)\n    qc.swap(0, 2)\n    return qc\n```"
+    }
+  ]
+}

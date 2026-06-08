@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_003_bell_state",
+  "half": "quantum",
+  "provider": "hf",
+  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "display_name": "Qwen2.5-Coder-32B",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 3.0813660621643066,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef prepare_bell() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, when applied to the all-zeros state |00>, produces the Bell state\n\n        |Phi+> = (|00> + |11>) / sqrt(2).\n\n    Use Qiskit's standard qubit ordering (qubit 0 is the least-significant bit of the statevector index).\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef prepare_bell() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, when applied to the all-zeros state |00>, produces the Bell state\n\n        |Phi+> = (|00> + |11>) / sqrt(2).\n\n    Use Qiskit's standard qubit ordering (qubit 0 is the least-significant bit of the statevector index).\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    return qc\n",
+  "error": null
+}

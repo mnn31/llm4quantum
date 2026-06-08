@@ -1,0 +1,29 @@
+[project]
+name = "llm4quantum"
+version = "0.0.1"
+description = "Paired-prompt study of quantum-specific vs generic LLM code-generation failures"
+authors = [{ name = "Manan Gupta", email = "mnn@yogins.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "qiskit>=1.0",
+    "qiskit-aer>=0.14",
+    "anthropic>=0.40",
+    "openai>=1.50",
+    "google-genai>=1.0",
+    "huggingface-hub>=0.27",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "scikit-learn",
+    "scipy",
+    "statsmodels",
+    "pyyaml",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["ipykernel", "jupyter", "ruff", "pytest"]
+
+[tool.ruff]
+line-length = 100

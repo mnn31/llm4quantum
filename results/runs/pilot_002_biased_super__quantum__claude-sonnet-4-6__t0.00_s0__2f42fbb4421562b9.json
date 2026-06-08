@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_002_biased_super",
+  "half": "quantum",
+  "provider": "anthropic",
+  "model_id": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 4.603334903717041,
+  "response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef prepare_biased(probs: list[float]) -> QuantumCircuit:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state\n\n        bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i )\n\n    starting from |0>^{\\u2297 n}, where the index i refers to qubit i in standard Qiskit qubit ordering (qubit 0 is the least-significant bit of the resulting Statevector index).\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A QuantumCircuit on len(probs) qubits whose final state is the requested product state.\n    \"\"\"\n    n = len(probs)\n    qc = QuantumCircuit(n)\n    \n    for i, p in enumerate(probs):\n        # We want: sqrt(1-p)|0> + sqrt(p)|1>\n        # RY gate: RY(theta)|0> = cos(theta/2)|0> + sin(theta/2)|1>\n        # So we need cos(theta/2) = sqrt(1-p), sin(theta/2) = sqrt(p)\n        # theta/2 = arcsin(sqrt(p))\n        # theta = 2 * arcsin(sqrt(p))\n        theta = 2 * np.arcsin(np.sqrt(p))\n        qc.ry(theta, i)\n    \n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef prepare_biased(probs: list[float]) -> QuantumCircuit:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state\n\n        bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i )\n\n    starting from |0>^{\\u2297 n}, where the index i refers to qubit i in standard Qiskit qubit ordering (qubit 0 is the least-significant bit of the resulting Statevector index).\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A QuantumCircuit on len(probs) qubits whose final state is the requested product state.\n    \"\"\"\n    n = len(probs)\n    qc = QuantumCircuit(n)\n    \n    for i, p in enumerate(probs):\n        # We want: sqrt(1-p)|0> + sqrt(p)|1>\n        # RY gate: RY(theta)|0> = cos(theta/2)|0> + sin(theta/2)|1>\n        # So we need cos(theta/2) = sqrt(1-p), sin(theta/2) = sqrt(p)\n        # theta/2 = arcsin(sqrt(p))\n        # theta = 2 * arcsin(sqrt(p))\n        theta = 2 * np.arcsin(np.sqrt(p))\n        qc.ry(theta, i)\n    \n    return qc\n",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3_fulleffort",
+  "half": "quantum",
+  "provider": "gemini",
+  "model_id": "gemini-2.5-flash-lite",
+  "display_name": "Gemini 2.5 Flash-Lite",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 14.535004138946533,
+  "response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the L",
+  "extracted_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the L",
+  "error": null
+}

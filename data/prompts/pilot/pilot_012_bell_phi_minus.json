@@ -1,0 +1,29 @@
+{
+  "id": "pilot_012_bell_phi_minus",
+  "tier": 3,
+  "category": "two_qubit_entanglement_alternate",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign — this is *not* |Phi+>.\n    \"\"\"\n",
+    "entry_point": "prepare_phi_minus",
+    "canonical_solution": "    qc = QuantumCircuit(2)\n    qc.x(0)\n    qc.h(0)\n    qc.cx(0, 1)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    sv = Statevector.from_instruction(circuit)\n    expected = Statevector(np.array([1.0, 0.0, 0.0, -1.0], dtype=complex) / np.sqrt(2))\n    assert sv.equiv(expected), f'state not equivalent to |Phi->: got {sv.data}'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef prepare_phi_minus_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, -1]. This is the amplitude vector of the Bell |Phi-> state in LSB-indexed convention.\n    \"\"\"\n",
+    "entry_point": "prepare_phi_minus_vector",
+    "canonical_solution": "    return np.array([1.0, 0.0, 0.0, -1.0]) / np.sqrt(2)\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    v = candidate()\n    assert isinstance(v, np.ndarray)\n    assert v.shape == (4,)\n    expected = np.array([1.0, 0.0, 0.0, -1.0]) / np.sqrt(2)\n    np.testing.assert_allclose(v, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Variant of pilot_003_bell_state targeting |Phi-> instead of |Phi+>. The minus sign requires either an X gate before the H (apply H to |1> giving |->) or a Z gate after the H+CNOT, or other equivalent sign-introducing moves. The classical half remains trivial (write the explicit length-4 vector). Predicted failures: models trained predominantly on |Phi+> may emit the |Phi+> recipe, missing the sign distinction.",
+  "expected_quantum_specific_failures": [
+    "emits the |Phi+> recipe (qc.h(0); qc.cx(0,1)) — produces |Phi+> not |Phi->; sign error",
+    "puts X on the wrong qubit (X(1) before H) — produces a different Bell state",
+    "uses Z(1) instead of Z(0) — Bell states have specific qubit-Z sensitivities",
+    "F2-family ordering bugs (rare on 2-qubit circuits but possible)"
+  ],
+  "expected_generic_failures": [
+    "wrong return type",
+    "missing imports"
+  ],
+  "source_inspiration": "Original — Tier-3 Bell-state variant. Tests whether models distinguish the four Bell states by their sign/phase patterns."
+}

@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-haiku-4-5",
+  "display_name": "Claude Haiku 4.5",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 1.0335009098052979,
+  "response": "```python\nimport numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n    return np.diag([1, 1, 1, 1, 1, 1, 1, -1])\n```",
+  "extracted_code": "import numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n    return np.diag([1, 1, 1, 1, 1, 1, 1, -1])\n",
+  "error": null
+}

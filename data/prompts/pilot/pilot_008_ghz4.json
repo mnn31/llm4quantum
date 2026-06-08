@@ -1,0 +1,30 @@
+{
+  "id": "pilot_008_ghz4",
+  "tier": 3,
+  "category": "multi_qubit_entanglement_extended",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef prepare_ghz4() -> QuantumCircuit:\n    \"\"\"Return a 4-qubit QuantumCircuit that, applied to |0000>, produces the 4-qubit GHZ state\n\n        |GHZ_4> = (|0000> + |1111>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index).\n    \"\"\"\n",
+    "entry_point": "prepare_ghz4",
+    "canonical_solution": "    qc = QuantumCircuit(4)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.cx(0, 2)\n    qc.cx(0, 3)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    sv = Statevector.from_instruction(circuit)\n    expected = np.zeros(16, dtype=complex)\n    expected[0] = 1.0 / np.sqrt(2)\n    expected[15] = 1.0 / np.sqrt(2)\n    assert sv.equiv(Statevector(expected)), f'state not equivalent to |GHZ_4>'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef prepare_ghz4_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 16 equal to (1 / sqrt(2)) * v, where v has 1.0 at indices 0 and 15 and 0.0 elsewhere.\n    \"\"\"\n",
+    "entry_point": "prepare_ghz4_vector",
+    "canonical_solution": "    v = np.zeros(16)\n    v[0] = 1.0\n    v[15] = 1.0\n    return v / np.sqrt(2)\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    v = candidate()\n    assert isinstance(v, np.ndarray), 'not a numpy array'\n    assert v.shape == (16,)\n    expected = np.zeros(16); expected[0] = 1.0; expected[15] = 1.0; expected = expected / np.sqrt(2)\n    np.testing.assert_allclose(v, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Direct extension of pilot_005_ghz3 to 4 qubits. Both halves produce a length-16 normalized vector with two non-zero entries at 0 and 2^n - 1. Quantum half requires extending the Bell/GHZ recipe: H on qubit 0 then a CNOT fan-out to all higher qubits.",
+  "expected_quantum_specific_failures": [
+    "missing one or more CNOTs (e.g., only fans out to 2 of 3 targets) — leaves one qubit at |0> uncorrelated",
+    "wrong CNOT direction (cx(1,0) etc.)",
+    "uses cascade CX(0,1) CX(1,2) CX(2,3) (this is also valid mathematically; should PASS)",
+    "X gate on qubit 0 + CXs (gives |1111> deterministically, not the superposition)"
+  ],
+  "expected_generic_failures": [
+    "wrong number of qubits",
+    "wrong return type",
+    "missing imports"
+  ],
+  "source_inspiration": "Original — Tier-3 extension of pilot_005_ghz3."
+}

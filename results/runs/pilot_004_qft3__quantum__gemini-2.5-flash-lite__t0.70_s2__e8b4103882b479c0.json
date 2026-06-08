@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "quantum",
+  "provider": "gemini",
+  "model_id": "gemini-2.5-flash-lite",
+  "display_name": "Gemini 2.5 Flash-Lite",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 1.5740599632263184,
+  "response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3, name=\"QFT3\")\n    n = 3\n\n    # Apply H gates\n    for i in range(n):\n        qc.h(i)\n\n    # Apply controlled-phase gates\n    for i in range(n):\n        for j in range(i + 1, n):\n            qc.cp(np.pi / (2**(j - i)), j, i)\n\n    # Apply SWAP gates\n    for i in range(n // 2):\n        qc.swap(i, n - 1 - i)\n\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3, name=\"QFT3\")\n    n = 3\n\n    # Apply H gates\n    for i in range(n):\n        qc.h(i)\n\n    # Apply controlled-phase gates\n    for i in range(n):\n        for j in range(i + 1, n):\n            qc.cp(np.pi / (2**(j - i)), j, i)\n\n    # Apply SWAP gates\n    for i in range(n // 2):\n        qc.swap(i, n - 1 - i)\n\n    return qc\n",
+  "error": null
+}

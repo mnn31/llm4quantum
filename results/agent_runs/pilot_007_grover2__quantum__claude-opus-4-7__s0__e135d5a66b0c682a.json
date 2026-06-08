@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_007_grover2",
+  "half": "quantum",
+  "model": "Claude Opus 4.7",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef grover2_mark11() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |11> on a 2-qubit search space.\"\"\"\n    qc = QuantumCircuit(2)\n    # 1. Uniform superposition\n    qc.h(0)\n    qc.h(1)\n    # 2. Oracle: flip phase of |11> via controlled-Z\n    qc.cz(0, 1)\n    # 3. Diffusion operator\n    qc.h(0)\n    qc.h(1)\n    qc.x(0)\n    qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0)\n    qc.x(1)\n    qc.h(0)\n    qc.h(1)\n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef grover2_mark11() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |11> on a 2-qubit search space.\"\"\"\n    qc = QuantumCircuit(2)\n    # 1. Uniform superposition\n    qc.h(0)\n    qc.h(1)\n    # 2. Oracle: flip phase of |11> via controlled-Z\n    qc.cz(0, 1)\n    # 3. Diffusion operator\n    qc.h(0)\n    qc.h(1)\n    qc.x(0)\n    qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0)\n    qc.x(1)\n    qc.h(0)\n    qc.h(1)\n    return qc\n```"
+    }
+  ]
+}

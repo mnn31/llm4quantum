@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_012_bell_phi_minus",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "display_name": "Llama-3.3-70B",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 0.12001419067382812,
+  "response": "",
+  "extracted_code": "",
+  "error": "HfHubHTTPError: Client error '402 Payment Required' for url 'https://router.huggingface.co/v1/chat/completions' (Request ID: Root=1-69f7b189-7e9735842e5588580d406407;c151aaf1-b584-45c6-890b-b395d0d05976)\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/402\n\nYou have depleted your monthly included credits. Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get 20x more included usage."
+}

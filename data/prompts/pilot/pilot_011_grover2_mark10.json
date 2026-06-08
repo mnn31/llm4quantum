@@ -1,0 +1,30 @@
+{
+  "id": "pilot_011_grover2_mark10",
+  "tier": 5,
+  "category": "full_algorithm_grover_alternate_marked",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only — no Grover library shortcuts.\n    \"\"\"\n",
+    "entry_point": "grover2_mark10",
+    "canonical_solution": "    qc = QuantumCircuit(2)\n    # Step 1: uniform superposition\n    qc.h(0); qc.h(1)\n    # Step 2: oracle marks |10> — that is, q0=0, q1=1.\n    # We want a phase flip only when q0=0 and q1=1, so X on q0 first to convert\n    # the controls condition, then CZ, then X back.\n    qc.x(0)\n    qc.cz(0, 1)\n    qc.x(0)\n    # Step 3: diffusion operator\n    qc.h(0); qc.h(1)\n    qc.x(0); qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0); qc.x(1)\n    qc.h(0); qc.h(1)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    sv = Statevector.from_instruction(circuit)\n    expected = Statevector(np.array([0, 0, 1, 0], dtype=complex))\n    assert sv.equiv(expected), f'final state should be |10> (index 2) up to global phase; got {sv.data}'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef grover2_mark10_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to [0.0, 0.0, 1.0, 0.0] (the |10> basis-state amplitude vector in LSB-indexed convention; q0=0, q1=1, so the statevector index is 2).\n    \"\"\"\n",
+    "entry_point": "grover2_mark10_vector",
+    "canonical_solution": "    return np.array([0.0, 0.0, 1.0, 0.0])\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    v = candidate()\n    assert isinstance(v, np.ndarray)\n    assert v.shape == (4,)\n    np.testing.assert_allclose(v, np.array([0.0, 0.0, 1.0, 0.0]), atol=1e-9)\n"
+  },
+  "pairing_justification": "Variant of pilot_007_grover2 with the marked state changed from |11> to |10>. The classical half is again a trivial vector (one entry set), but the quantum half is harder than the |11> version because the oracle marking |10> requires X-conjugation around the CZ to phase-flip the right state, whereas marking |11> can use a bare CZ. This makes 'wrong oracle' a particularly easy quantum-specific failure mode here.",
+  "expected_quantum_specific_failures": [
+    "uses bare CZ as oracle — flips phase of |11>, not |10>; final state ends up at |11> (or somewhere else)",
+    "X on the wrong qubit (X(1) instead of X(0)) — flips phase of |01> not |10>",
+    "diffusion errors — same as pilot_007 (missing X bracketing, missing CZ, etc.)",
+    "wrong number of iterations",
+    "uses qiskit.algorithms.Grover library shortcut despite prohibition"
+  ],
+  "expected_generic_failures": [
+    "wrong return type",
+    "missing imports"
+  ],
+  "source_inspiration": "Original — Tier-5 Grover variant. Tests whether models can adapt the algorithm to a non-|11> target."
+}

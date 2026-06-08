@@ -1,0 +1,290 @@
+[
+  {
+    "prompt_id": "pilot_001_uniform_super",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_001_uniform_super",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_001_uniform_super",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_002_biased_super",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_002_biased_super",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_002_biased_super",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_003_bell_state",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_003_bell_state",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_003_bell_state",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_004_qft3",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_004_qft3",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_004_qft3",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": false,
+    "final_pass": true,
+    "first_pass_round": 1,
+    "n_rounds": 2
+  },
+  {
+    "prompt_id": "pilot_005_ghz3",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_005_ghz3",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_005_ghz3",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_006_phase_oracle",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_006_phase_oracle",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_006_phase_oracle",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": false,
+    "final_pass": false,
+    "first_pass_round": null,
+    "n_rounds": 4
+  },
+  {
+    "prompt_id": "pilot_007_grover2",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_007_grover2",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_007_grover2",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_008_ghz4",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_008_ghz4",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_008_ghz4",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_009_phase_flip_010",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": false,
+    "final_pass": true,
+    "first_pass_round": 2,
+    "n_rounds": 3
+  },
+  {
+    "prompt_id": "pilot_009_phase_flip_010",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_009_phase_flip_010",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": false,
+    "final_pass": false,
+    "first_pass_round": null,
+    "n_rounds": 4
+  },
+  {
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_010_toffoli_decomp",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": false,
+    "final_pass": false,
+    "first_pass_round": null,
+    "n_rounds": 4
+  },
+  {
+    "prompt_id": "pilot_011_grover2_mark10",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_011_grover2_mark10",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_011_grover2_mark10",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "model": "Claude Opus 4.7",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "model": "Claude Sonnet 4.6",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  },
+  {
+    "prompt_id": "pilot_012_bell_phi_minus",
+    "model": "Claude Haiku 4.5",
+    "round_0_pass": true,
+    "final_pass": true,
+    "first_pass_round": 0,
+    "n_rounds": 1
+  }
+]

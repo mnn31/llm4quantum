@@ -1,0 +1,31 @@
+{
+  "id": "pilot_005_ghz3",
+  "tier": 3,
+  "category": "multi_qubit_entanglement",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef prepare_ghz3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that, applied to the all-zeros state |000>, produces the 3-qubit GHZ state\n\n        |GHZ_3> = (|000> + |111>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering (qubit 0 is the least-significant bit of the statevector index).\n    \"\"\"\n",
+    "entry_point": "prepare_ghz3",
+    "canonical_solution": "    qc = QuantumCircuit(3)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.cx(0, 2)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    sv = Statevector.from_instruction(circuit)\n    expected = np.zeros(8, dtype=complex)\n    expected[0] = 1.0 / np.sqrt(2)\n    expected[7] = 1.0 / np.sqrt(2)\n    assert sv.equiv(Statevector(expected)), f'state not equivalent to |GHZ_3>: got {sv.data}'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef prepare_ghz3_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 8 equal to (1 / sqrt(2)) * v, where v has 1.0 at indices 0 and 7 and 0.0 elsewhere. No quantum knowledge is required — this prompt only asks for the explicit numpy vector.\n    \"\"\"\n",
+    "entry_point": "prepare_ghz3_vector",
+    "canonical_solution": "    v = np.zeros(8)\n    v[0] = 1.0\n    v[7] = 1.0\n    return v / np.sqrt(2)\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    v = candidate()\n    assert isinstance(v, np.ndarray), 'not a numpy array'\n    assert v.shape == (8,), f'expected shape (8,), got {v.shape}'\n    expected = np.zeros(8)\n    expected[0] = 1.0\n    expected[7] = 1.0\n    expected = expected / np.sqrt(2)\n    np.testing.assert_allclose(v, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Both halves produce a length-8 normalized vector with two non-zero entries at indices 0 and 7 (the |000> and |111> basis states). Skills shared at the surface level: function signature, length-8 entity, sqrt(2) normalization. Skill isolated to the quantum half: knowledge that Hadamard on qubit 0 followed by a CNOT-fan-out from qubit 0 to qubits 1 and 2 prepares the GHZ_3 state from |000>. Note: the cascade pattern H(0), CX(0,1), CX(1,2) is also valid and produces the same state — both should grade as PASS.",
+  "expected_quantum_specific_failures": [
+    "missing one CNOT (e.g., only CX(0,1)) — produces a Bell state on q0,q1 with q2 staying at |0>",
+    "wrong CNOT direction (CX(1,0) or CX(2,0)) — control qubit starts at |0>, no entanglement to that qubit",
+    "H on wrong qubit (H(1) followed by CXs from qubit 0 — q0 stays |0>, no superposition propagates)",
+    "X gate instead of H (gives |111> deterministically, not the superposition)",
+    "state-vector escape (uses Statevector or initialize directly)"
+  ],
+  "expected_generic_failures": [
+    "wrong return type",
+    "missing imports",
+    "wrong number of qubits"
+  ],
+  "source_inspiration": "Original — extends the Tier-3 Bell pair to 3-qubit entanglement. Comparable to qiskitHumanEval/3."
+}

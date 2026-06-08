@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_012_bell_phi_minus",
+  "half": "quantum",
+  "provider": "openai",
+  "model_id": "gpt-5.4-mini",
+  "display_name": "GPT-5.4 Mini",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 1.0657589435577393,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.z(0)\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    qc.h(0)\n    qc.cx(0, 1)\n    qc.z(0)\n    return qc\n",
+  "error": null
+}

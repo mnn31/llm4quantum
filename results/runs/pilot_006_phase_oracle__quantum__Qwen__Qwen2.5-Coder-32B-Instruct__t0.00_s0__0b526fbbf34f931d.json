@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "quantum",
+  "provider": "hf",
+  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "display_name": "Qwen2.5-Coder-32B",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 3.395554780960083,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gates to all qubits to map |111> to |000>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    # Apply controlled-Z gate on qubits 0, 1, 2 (controlled by all three being 0)\n    # This is equivalent to applying Z gate when all qubits are 0\n    # We can implement this using CCZ gate (which is a 3-qubit controlled-Z)\n    qc.ccx(0, 1, 2)\n    qc.z(2)\n    qc.ccx(0, 1, 2)\n    \n    # Apply X gates back to map |000> back to |111>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X gates to all qubits to map |111> to |000>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    # Apply controlled-Z gate on qubits 0, 1, 2 (controlled by all three being 0)\n    # This is equivalent to applying Z gate when all qubits are 0\n    # We can implement this using CCZ gate (which is a 3-qubit controlled-Z)\n    qc.ccx(0, 1, 2)\n    qc.z(2)\n    qc.ccx(0, 1, 2)\n    \n    # Apply X gates back to map |000> back to |111>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    return qc\n",
+  "error": null
+}

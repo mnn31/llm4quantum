@@ -1,0 +1,29 @@
+{
+  "id": "pilot_009_phase_flip_010",
+  "tier": 4,
+  "category": "phase_marking_alternate_state",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only — no library shortcuts.\n    \"\"\"\n",
+    "entry_point": "phase_flip_010",
+    "canonical_solution": "    qc = QuantumCircuit(3)\n    # Flip phase of |010> by conjugating the |111>-phase-flip with X gates that\n    # turn |010> into |111>: apply X on the qubits that are 0 in |010> (q0 and q2).\n    qc.x(0)\n    qc.x(2)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    qc.x(2)\n    qc.x(0)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Operator\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    actual = Operator(circuit)\n    diag = np.ones(8, dtype=complex)\n    diag[2] = -1.0  # |010> in LSB ordering = index 2\n    expected = Operator(np.diag(diag))\n    assert actual.equiv(expected), 'circuit unitary is not equivalent to diag(1,1,-1,1,1,1,1,1)'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef phase_flip_010_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except entry (2, 2) is -1.\n    \"\"\"\n",
+    "entry_point": "phase_flip_010_matrix",
+    "canonical_solution": "    m = np.eye(8)\n    m[2, 2] = -1.0\n    return m\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    m = candidate()\n    assert isinstance(m, np.ndarray)\n    assert m.shape == (8, 8)\n    expected = np.eye(8); expected[2, 2] = -1.0\n    np.testing.assert_allclose(m, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Companion to pilot_006_phase_oracle — same difficulty class but a different target basis state. Flipping the phase of |010> requires extra X gates to map |010> -> |111>, then the H-CCX-H phase-kickback, then X gates back. This makes F4a (X-conjugation onto wrong state) a particularly natural failure mode.",
+  "expected_quantum_specific_failures": [
+    "X on wrong qubits (e.g., X on q1 instead of q0+q2 — flips |010> to a different state, not |111>)",
+    "missing X bracketing entirely (treats it like phase-flip-on-|010> directly without the conjugation)",
+    "uses Z(1) (single-qubit Z on q1 — flips half the basis states, not just |010>)",
+    "all the F4 subtypes from pilot_006 (X-conjugation onto wrong state, no-op primitive substitution, identity emission)"
+  ],
+  "expected_generic_failures": [
+    "off-by-one on the matrix-index target",
+    "wrong return type"
+  ],
+  "source_inspiration": "Original — Tier-4 phase-oracle variant. Tests whether F4 failure modes generalize to non-|111> target states."
+}

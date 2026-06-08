@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_001_uniform_super",
+  "half": "quantum",
+  "provider": "openrouter",
+  "model_id": "minimax/minimax-m2.5:free",
+  "display_name": "MiniMax M2.5",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 11.432503700256348,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef prepare_uniform(n: int) -> QuantumCircuit:\n    \"\"\"Return an n-qubit QuantumCircuit which, starting from |0>^{\\\\otimes n}, prepares the uniform superposition state (1/sqrt(2^n)) * sum_{x=0}^{2^n - 1} |x>.\n\n    Args:\n        n: number of qubits, n >= 1.\n\n    Returns:\n        A QuantumCircuit on n qubits whose statevector when applied to |0>^n is the uniform superposition.\n    \"\"\"\n    qc = QuantumCircuit(n)\n    # Apply Hadamard gate to each qubit to create the uniform superposition\n    qc.h(range(n))\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef prepare_uniform(n: int) -> QuantumCircuit:\n    \"\"\"Return an n-qubit QuantumCircuit which, starting from |0>^{\\\\otimes n}, prepares the uniform superposition state (1/sqrt(2^n)) * sum_{x=0}^{2^n - 1} |x>.\n\n    Args:\n        n: number of qubits, n >= 1.\n\n    Returns:\n        A QuantumCircuit on n qubits whose statevector when applied to |0>^n is the uniform superposition.\n    \"\"\"\n    qc = QuantumCircuit(n)\n    # Apply Hadamard gate to each qubit to create the uniform superposition\n    qc.h(range(n))\n    return qc\n",
+  "error": null
+}

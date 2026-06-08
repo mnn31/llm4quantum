@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_011_grover2_mark10",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-haiku-4-5",
+  "display_name": "Claude Haiku 4.5",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 0.9141979217529297,
+  "response": "```python\nimport numpy as np\n\ndef grover2_mark10_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to [0.0, 0.0, 1.0, 0.0] (the |10> basis-state amplitude vector in LSB-indexed convention; q0=0, q1=1, so the statevector index is 2).\n    \"\"\"\n    return np.array([0.0, 0.0, 1.0, 0.0])\n```",
+  "extracted_code": "import numpy as np\n\ndef grover2_mark10_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to [0.0, 0.0, 1.0, 0.0] (the |10> basis-state amplitude vector in LSB-indexed convention; q0=0, q1=1, so the statevector index is 2).\n    \"\"\"\n    return np.array([0.0, 0.0, 1.0, 0.0])\n",
+  "error": null
+}

@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_008_ghz4",
+  "half": "classical",
+  "provider": "openai",
+  "model_id": "gpt-5.5",
+  "display_name": "GPT-5.5",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 2.763749837875366,
+  "response": "```python\nimport numpy as np\n\ndef prepare_ghz4_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 16 equal to (1 / sqrt(2)) * v, where v has 1.0 at indices 0 and 15 and 0.0 elsewhere.\n    \"\"\"\n    v = np.zeros(16, dtype=float)\n    v[0] = 1.0 / np.sqrt(2)\n    v[15] = 1.0 / np.sqrt(2)\n    return v\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_ghz4_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 16 equal to (1 / sqrt(2)) * v, where v has 1.0 at indices 0 and 15 and 0.0 elsewhere.\n    \"\"\"\n    v = np.zeros(16, dtype=float)\n    v[0] = 1.0 / np.sqrt(2)\n    v[15] = 1.0 / np.sqrt(2)\n    return v\n",
+  "error": null
+}

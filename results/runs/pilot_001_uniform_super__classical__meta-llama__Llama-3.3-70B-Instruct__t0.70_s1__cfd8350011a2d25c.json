@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_001_uniform_super",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "display_name": "Llama-3.3-70B",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 0.4902069568634033,
+  "response": "```python\nimport numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    length = 2 ** n\n    uniform_value = 1 / np.sqrt(length)\n    return np.full(length, uniform_value)\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    length = 2 ** n\n    uniform_value = 1 / np.sqrt(length)\n    return np.full(length, uniform_value)\n",
+  "error": null
+}

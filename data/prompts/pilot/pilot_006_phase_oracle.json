@@ -1,0 +1,31 @@
+{
+  "id": "pilot_006_phase_oracle",
+  "tier": 4,
+  "category": "phase_marking",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n",
+    "entry_point": "phase_flip_111",
+    "canonical_solution": "    qc = QuantumCircuit(3)\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Operator\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    actual = Operator(circuit)\n    expected_diag = np.ones(8, dtype=complex)\n    expected_diag[7] = -1.0\n    expected = Operator(np.diag(expected_diag))\n    assert actual.equiv(expected), 'circuit unitary is not equivalent to diag(1,1,1,1,1,1,1,-1)'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n",
+    "entry_point": "phase_flip_111_matrix",
+    "canonical_solution": "    m = np.eye(8)\n    m[7, 7] = -1.0\n    return m\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    m = candidate()\n    assert isinstance(m, np.ndarray), 'not a numpy array'\n    assert m.shape == (8, 8), f'expected (8, 8), got {m.shape}'\n    expected = np.eye(8)\n    expected[7, 7] = -1.0\n    np.testing.assert_allclose(m, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Both halves produce the same 8x8 unitary matrix: identity with a -1 in position (7,7). The classical half asks for the explicit matrix construction. The quantum half requires knowing that the standard recipe to flip the phase of an all-ones state on n qubits is `H(n-1); MCX(controls=[0..n-2], target=n-1); H(n-1)` — a phase-kickback identity that turns a multi-controlled X into a multi-controlled Z. Skills isolated to the quantum half: phase kickback / H-CCX-H trick; multi-controlled-gate API; understanding that controlled X conjugated by H on the target gives controlled Z.",
+  "expected_quantum_specific_failures": [
+    "missing the H sandwich (just CCX with no H bracketing — flips the |111> bit instead of the phase)",
+    "H on wrong qubit (H on qubit 0 or 1 instead of the target qubit 2)",
+    "wrong controlled gate (CX/CZ instead of CCX — only flips a 2-qubit subspace)",
+    "Z on a single qubit (e.g., qc.z(2)) — flips half of the basis states, not just |111>",
+    "uses an existing MCZGate / multi-controlled-Z library shortcut despite being told to use primitives"
+  ],
+  "expected_generic_failures": [
+    "wrong matrix shape",
+    "wrong return type (returns a circuit instead of an ndarray on the classical half)",
+    "off-by-one (sets m[6,6] or m[8,8] instead of m[7,7])"
+  ],
+  "source_inspiration": "Original — Tier-4 phase-oracle prompt. The H-CCX-H phase-kickback identity is a classic Grover/QFT-adjacent construction."
+}

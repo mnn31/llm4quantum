@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_001_uniform_super",
+  "half": "classical",
+  "provider": "gemini",
+  "model_id": "gemini-2.5-flash",
+  "display_name": "Gemini 2.5 Flash",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 1.1025140285491943,
+  "response": "```python\nimport numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    length = 2**n\n    value = 1 / np.sqrt(length)\n    return np.full(length, value)\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    length = 2**n\n    value = 1 / np.sqrt(length)\n    return np.full(length, value)\n",
+  "error": null
+}

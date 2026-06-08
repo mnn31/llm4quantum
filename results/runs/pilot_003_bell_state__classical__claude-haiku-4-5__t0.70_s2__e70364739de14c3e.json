@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_003_bell_state",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-haiku-4-5",
+  "display_name": "Claude Haiku 4.5",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 0.8974473476409912,
+  "response": "```python\nimport numpy as np\n\ndef prepare_bell_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, 1]. No quantum knowledge is required \u2014 this prompt only asks for the explicit numpy vector with the stated entries.\n    \"\"\"\n    return (1 / np.sqrt(2)) * np.array([1, 0, 0, 1])\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_bell_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, 1]. No quantum knowledge is required \u2014 this prompt only asks for the explicit numpy vector with the stated entries.\n    \"\"\"\n    return (1 / np.sqrt(2)) * np.array([1, 0, 0, 1])\n",
+  "error": null
+}

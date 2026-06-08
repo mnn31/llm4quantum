@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_005_ghz3",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-haiku-4-5",
+  "display_name": "Claude Haiku 4.5",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 1.0218510627746582,
+  "response": "```python\nimport numpy as np\n\ndef prepare_ghz3_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 8 equal to (1 / sqrt(2)) * v, where v has 1.0 at indices 0 and 7 and 0.0 elsewhere. No quantum knowledge is required \u2014 this prompt only asks for the explicit numpy vector.\n    \"\"\"\n    v = np.zeros(8)\n    v[0] = 1.0\n    v[7] = 1.0\n    return v / np.sqrt(2)\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_ghz3_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 8 equal to (1 / sqrt(2)) * v, where v has 1.0 at indices 0 and 7 and 0.0 elsewhere. No quantum knowledge is required \u2014 this prompt only asks for the explicit numpy vector.\n    \"\"\"\n    v = np.zeros(8)\n    v[0] = 1.0\n    v[7] = 1.0\n    return v / np.sqrt(2)\n",
+  "error": null
+}

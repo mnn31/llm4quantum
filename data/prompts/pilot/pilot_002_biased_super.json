@@ -1,0 +1,34 @@
+{
+  "id": "pilot_002_biased_super",
+  "tier": 2,
+  "category": "parameterized_per_qubit_rotation",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef prepare_biased(probs: list[float]) -> QuantumCircuit:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state\n\n        bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i )\n\n    starting from |0>^{\\u2297 n}, where the index i refers to qubit i in standard Qiskit qubit ordering (qubit 0 is the least-significant bit of the resulting Statevector index).\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A QuantumCircuit on len(probs) qubits whose final state is the requested product state.\n    \"\"\"\n",
+    "entry_point": "prepare_biased",
+    "canonical_solution": "    n = len(probs)\n    qc = QuantumCircuit(n)\n    for i, p in enumerate(probs):\n        theta = 2.0 * np.arcsin(np.sqrt(p))\n        qc.ry(theta, i)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    cases = [[0.5], [0.3, 0.7], [0.1, 0.5, 0.9], [0.0, 1.0, 0.5, 0.25]]\n    for probs in cases:\n        circuit = candidate(probs)\n        sv = Statevector.from_instruction(circuit)\n        # Qiskit convention: qubit 0 is the LSB of the statevector index, so\n        # build the expected tensor product in reverse order.\n        expected = np.array([1.0])\n        for p in reversed(probs):\n            expected = np.kron(expected, np.array([np.sqrt(1.0 - p), np.sqrt(p)]))\n        assert sv.equiv(Statevector(expected)), f'probs={probs}: produced state is not equivalent to the expected product state'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef prepare_biased_vector(probs: list[float]) -> np.ndarray:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return a 1-D numpy array `state` of length 2^n such that\n\n        state[k] = product_{i=0}^{n-1} f(b_i, probs[i])\n\n    where k = sum_{i=0}^{n-1} b_i * 2^i (so bit i is the i-th least-significant bit of k), and f(0, p) = sqrt(1 - p), f(1, p) = sqrt(p). In other words, state[k] is the amplitude of the basis state whose i-th bit (LSB-indexed) is determined by probs[i].\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A numpy array of shape (2**len(probs),).\n    \"\"\"\n",
+    "entry_point": "prepare_biased_vector",
+    "canonical_solution": "    state = np.array([1.0])\n    for p in reversed(probs):\n        state = np.kron(state, np.array([np.sqrt(1.0 - p), np.sqrt(p)]))\n    return state\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    cases = [[0.5], [0.3, 0.7], [0.1, 0.5, 0.9], [0.0, 1.0, 0.5, 0.25]]\n    for probs in cases:\n        v = candidate(probs)\n        n = len(probs)\n        assert isinstance(v, np.ndarray), f'probs={probs}: not a numpy array'\n        assert v.shape == (2**n,), f'probs={probs}: expected shape ({2**n},), got {v.shape}'\n        expected = np.array([1.0])\n        for p in reversed(probs):\n            expected = np.kron(expected, np.array([np.sqrt(1.0 - p), np.sqrt(p)]))\n        np.testing.assert_allclose(v, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Both halves construct a length-2^n vector defined as the tensor product of n length-2 factors, where the i-th factor depends on probs[i] in the same probability-to-amplitude way (sqrt(1-p), sqrt(p)). Both prompts use the same explicit LSB-indexing convention (bit 0 / qubit 0 = LSB of the statevector index) so that there is no ambiguity in either half. Skills shared: function signature, working with size 2^n, per-element parameter computation, library API recall, normalization, applying a stated indexing convention. Skills isolated to the quantum half: (1) the half-angle relationship theta = 2 * arcsin(sqrt(p)) between the RY rotation angle and the resulting amplitude on |1>; (2) the implicit fact that single-qubit gates compose to the desired tensor product automatically — no manual kron is needed in the gate-based paradigm.",
+  "expected_quantum_specific_failures": [
+    "half-angle bug (uses theta = arcsin(sqrt(p)) instead of 2 * arcsin(sqrt(p)) — yields amplitude sqrt(p)/sqrt(2) etc.)",
+    "wrong axis (uses RX or RZ instead of RY — these don't change |0> -> |1> amplitude in the computational basis the same way)",
+    "probability-as-angle (passes p directly as the rotation angle theta)",
+    "manual tensor product (constructs the state vector explicitly via Statevector(np.kron(...)) instead of placing per-qubit gates)",
+    "wrong qubit count (creates a circuit on len(probs) but applies all rotations to qubit 0)",
+    "qubit-ordering confusion (places gates correctly but reasons about ordering wrong — would still pass this prompt because Qiskit handles it, but flagged for taxonomy comparison with classical-side ordering bugs)"
+  ],
+  "expected_generic_failures": [
+    "loop bug / wrong range / forgot enumerate",
+    "wrong return type",
+    "missing return statement",
+    "wrong import",
+    "ignores the LSB convention in the classical half (uses forward kron instead of reversed)"
+  ],
+  "source_inspiration": "Original — designed as Tier-2 pilot for LLM4Quantum paired-prompt benchmark. Convention chosen to match Qiskit's qubit ordering so quantum and classical halves verify the same vector."
+}

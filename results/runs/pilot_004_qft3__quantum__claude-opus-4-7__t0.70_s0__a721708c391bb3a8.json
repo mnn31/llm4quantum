@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "quantum",
+  "provider": "anthropic",
+  "model_id": "claude-opus-4-7",
+  "display_name": "Claude Opus 4.7",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 3.106265068054199,
+  "response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\"\"\"\n    qc = QuantumCircuit(3)\n    # Standard QFT acting on qubit 2 as MSB\n    qc.h(2)\n    qc.cp(np.pi / 2, 1, 2)\n    qc.cp(np.pi / 4, 0, 2)\n    qc.h(1)\n    qc.cp(np.pi / 2, 0, 1)\n    qc.h(0)\n    qc.swap(0, 2)\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\"\"\"\n    qc = QuantumCircuit(3)\n    # Standard QFT acting on qubit 2 as MSB\n    qc.h(2)\n    qc.cp(np.pi / 2, 1, 2)\n    qc.cp(np.pi / 4, 0, 2)\n    qc.h(1)\n    qc.cp(np.pi / 2, 0, 1)\n    qc.h(0)\n    qc.swap(0, 2)\n    return qc\n",
+  "error": null
+}

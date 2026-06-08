@@ -1,0 +1,35 @@
+{
+  "prompt_id": "pilot_009_phase_flip_010",
+  "half": "quantum",
+  "model": "Claude Opus 4.7",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 2,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # We want phase -1 on |010> (q0=0, q1=1, q2=0)\n    # Flip q0 and q2 so that |010> becomes |111>, apply CCZ, then flip back\n    qc.x(0)\n    qc.x(2)\n    # CCZ decomposition using H and Toffoli (primitive gates)\n    # CCZ = H(target) . CCX . H(target)\n    qc.h(2)\n    # Toffoli decomposition into primitive gates (controls q0, q1; target q2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    qc.h(2)\n    # End of Toffoli\n    qc.h(2)\n    qc.x(0)\n    qc.x(2)\n    return qc\n",
+      "passed": false,
+      "error_class": "test_failed",
+      "error_message": "Assertion failed: circuit unitary is not equivalent to diag(1,1,-1,1,1,1,1,1)",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # We want phase -1 on |010> (q0=0, q1=1, q2=0)\n    # Flip q0 and q2 so that |010> becomes |111>, apply CCZ, then flip back\n    qc.x(0)\n    qc.x(2)\n    # CCZ decomposition using H and Toffoli (primitive gates)\n    # CCZ = H(target) . CCX . H(target)\n    qc.h(2)\n    # Toffoli decomposition into primitive gates (controls q0, q1; target q2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    qc.h(2)\n    # End of Toffoli\n    qc.h(2)\n    qc.x(0)\n    qc.x(2)\n    return qc\n```"
+    },
+    {
+      "idx": 1,
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # We want phase -1 on |010> (q0=0, q1=1, q2=0), index 2.\n    # Strategy: flip q0 and q2 with X so |010> -> |111>, apply CCZ, then undo.\n    # CCZ on qubits (0,1,2) with target q2: H q2; CCX(0,1,2); H q2.\n    qc.x(0)\n    qc.x(2)\n    qc.h(2)\n    # Standard Toffoli decomposition (controls 0,1; target 2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    qc.h(2)\n    # End Toffoli\n    qc.h(2)\n    qc.x(0)\n    qc.x(2)\n    return qc\n",
+      "passed": false,
+      "error_class": "test_failed",
+      "error_message": "Assertion failed: circuit unitary is not equivalent to diag(1,1,-1,1,1,1,1,1)",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # We want phase -1 on |010> (q0=0, q1=1, q2=0), index 2.\n    # Strategy: flip q0 and q2 with X so |010> -> |111>, apply CCZ, then undo.\n    # CCZ on qubits (0,1,2) with target q2: H q2; CCX(0,1,2); H q2.\n    qc.x(0)\n    qc.x(2)\n    qc.h(2)\n    # Standard Toffoli decomposition (controls 0,1; target 2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    qc.h(2)\n    # End Toffoli\n    qc.h(2)\n    qc.x(0)\n    qc.x(2)\n    return qc\n```"
+    },
+    {
+      "idx": 2,
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # Target: phase -1 on |010> only. In Qiskit ordering |q2 q1 q0> = |010> means q1=1, q0=q2=0.\n    # Apply X to q0 and q2 so the |010> state becomes |111>, then apply a controlled-controlled-Z\n    # (which gives -1 phase on |111> only), then undo the X gates.\n    qc.x(0)\n    qc.x(2)\n\n    # CCZ via H-CCX-H on target qubit (we'll use q2 as target)\n    qc.h(2)\n\n    # Toffoli (CCX) with controls q0, q1 and target q2 \u2014 standard decomposition\n    qc.h(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n\n    qc.h(2)\n    # End CCZ\n\n    qc.x(0)\n    qc.x(2)\n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    # Target: phase -1 on |010> only. In Qiskit ordering |q2 q1 q0> = |010> means q1=1, q0=q2=0.\n    # Apply X to q0 and q2 so the |010> state becomes |111>, then apply a controlled-controlled-Z\n    # (which gives -1 phase on |111> only), then undo the X gates.\n    qc.x(0)\n    qc.x(2)\n\n    # CCZ via H-CCX-H on target qubit (we'll use q2 as target)\n    qc.h(2)\n\n    # Toffoli (CCX) with controls q0, q1 and target q2 \u2014 standard decomposition\n    qc.h(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n\n    qc.h(2)\n    # End CCZ\n\n    qc.x(0)\n    qc.x(2)\n    return qc\n```"
+    }
+  ]
+}

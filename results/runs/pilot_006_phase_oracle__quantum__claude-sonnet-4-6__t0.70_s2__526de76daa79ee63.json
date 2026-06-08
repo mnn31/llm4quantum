@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "quantum",
+  "provider": "anthropic",
+  "model_id": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 3.9950881004333496,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # To flip the phase of |111>, we can use the following approach:\n    # Apply H to qubit 2, then CCX (Toffoli) on qubits 0, 1, 2, then H to qubit 2\n    # This implements a controlled-controlled-Z (CCZ) gate\n    # CCZ flips the phase of |111> and leaves all other states unchanged\n    \n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    \n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # To flip the phase of |111>, we can use the following approach:\n    # Apply H to qubit 2, then CCX (Toffoli) on qubits 0, 1, 2, then H to qubit 2\n    # This implements a controlled-controlled-Z (CCZ) gate\n    # CCZ flips the phase of |111> and leaves all other states unchanged\n    \n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    \n    return qc\n",
+  "error": null
+}

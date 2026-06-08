@@ -1,0 +1,38 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "model": "Claude Haiku 4.5",
+  "seed": 0,
+  "max_rounds": 3,
+  "rounds": [
+    {
+      "idx": 0,
+      "passed": false,
+      "error_class": "test_failed",
+      "error_msg": "Assertion failed: circuit unitary is not equivalent to diag(1,1,1,1,1,1,1,-1)",
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Apply X to all qubits to map |111> to |000>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    # Apply controlled-controlled-Z using Toffoli-based decomposition\n    # CZ on qubits 1,2 controlled by qubit 0\n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    \n    # Apply X to all qubits to map back |000> to |111>\n    qc.x(0)\n    qc.x(1)\n    qc.x(2)\n    \n    return qc\n"
+    },
+    {
+      "idx": 1,
+      "passed": false,
+      "error_class": "test_failed",
+      "error_msg": "Assertion failed: circuit unitary is not equivalent to diag(1,1,1,1,1,1,1,-1)",
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    \n    # Proper CCZ decomposition using T gates and CNOT\n    qc.h(2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 1)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.t(1)\n    qc.h(2)\n    \n    return qc\n"
+    },
+    {
+      "idx": 2,
+      "passed": false,
+      "error_class": "test_failed",
+      "error_msg": "Assertion failed: circuit unitary is not equivalent to diag(1,1,1,1,1,1,1,-1)",
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    \n    # CCZ gate using standard decomposition with T gates\n    # This applies -1 phase to |111> state\n    qc.h(2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.h(2)\n    qc.cx(0, 1)\n    qc.t(1)\n    qc.tdg(0)\n    qc.cx(0, 1)\n    \n    return qc\n"
+    },
+    {
+      "idx": 3,
+      "passed": false,
+      "error_class": "test_failed",
+      "error_msg": "Assertion failed: circuit unitary is not equivalent to diag(1,1,1,1,1,1,1,-1)",
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged.\"\"\"\n    qc = QuantumCircuit(3)\n    \n    # CCZ gate using proper decomposition\n    # Apply to qubits 0, 1, 2\n    qc.h(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(0, 1)\n    qc.h(2)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n    \n    return qc\n"
+    }
+  ],
+  "first_pass_round": null,
+  "final_pass": false
+}

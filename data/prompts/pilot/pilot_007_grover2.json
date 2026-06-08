@@ -1,0 +1,32 @@
+{
+  "id": "pilot_007_grover2",
+  "tier": 5,
+  "category": "full_algorithm_grover",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef grover2_mark11() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |11> on a 2-qubit search space.\n\n    The circuit should:\n      1. Prepare uniform superposition over 2 qubits (Hadamard on each).\n      2. Apply the oracle that flips the phase of |11> (controlled-Z is sufficient on 2 qubits).\n      3. Apply the diffusion operator (inversion about the mean), which on 2 qubits is: H on each, X on each, controlled-Z, X on each, H on each.\n\n    With these three steps and 1 iteration, the resulting circuit applied to |00> should produce |11> (up to a global phase). Use primitive gates only — no Grover or QAOA library shortcuts.\n    \"\"\"\n",
+    "entry_point": "grover2_mark11",
+    "canonical_solution": "    qc = QuantumCircuit(2)\n    # Step 1: uniform superposition\n    qc.h(0); qc.h(1)\n    # Step 2: oracle marks |11> (CZ flips phase of |11>)\n    qc.cz(0, 1)\n    # Step 3: diffusion = H-X-CZ-X-H on each qubit\n    qc.h(0); qc.h(1)\n    qc.x(0); qc.x(1)\n    qc.cz(0, 1)\n    qc.x(0); qc.x(1)\n    qc.h(0); qc.h(1)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    circuit = candidate()\n    sv = Statevector.from_instruction(circuit)\n    expected = Statevector(np.array([0, 0, 0, 1], dtype=complex))\n    assert sv.equiv(expected), f'final state should be |11> (up to global phase); got {sv.data}'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef grover2_mark11_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to [0.0, 0.0, 0.0, 1.0] (the amplitude vector of the basis state |11> in LSB-indexed convention).\n    \"\"\"\n",
+    "entry_point": "grover2_mark11_vector",
+    "canonical_solution": "    return np.array([0.0, 0.0, 0.0, 1.0])\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    v = candidate()\n    assert isinstance(v, np.ndarray), 'not a numpy array'\n    assert v.shape == (4,), f'expected shape (4,), got {v.shape}'\n    expected = np.array([0.0, 0.0, 0.0, 1.0])\n    np.testing.assert_allclose(v, expected, atol=1e-9)\n"
+  },
+  "pairing_justification": "Both halves produce the length-4 vector [0, 0, 0, 1] (the |11> basis state). The classical half asks for the explicit vector — trivial. The quantum half requires implementing the full Grover iteration: Hadamard initialization, the oracle, and the diffusion operator (inversion about the mean). On 2 qubits with 1 iteration, the algorithm provably maps |00> -> |11>. Skills isolated to the quantum half: (1) the structure of Grover (init + oracle + diffusion); (2) the diffusion-operator decomposition H-X-CZ-X-H; (3) recognizing that on 2 qubits, marking |11> is just CZ; (4) knowing that 1 iteration is exactly enough for a 2-qubit search.",
+  "expected_quantum_specific_failures": [
+    "missing the diffusion operator (just init + oracle — gives equal superposition with sign flip)",
+    "incorrect diffusion (forgets the X bracketing or CZ in the middle — produces wrong final state)",
+    "wrong oracle (CX instead of CZ — flips state, not phase, of |11>)",
+    "wrong number of Grover iterations (uses 2 or 3 — over-rotates past the marked state)",
+    "uses qiskit.algorithms.Grover or qiskit_optimization library shortcuts despite being told primitives only",
+    "init missing (no H gates, just oracle and diffusion on |00>)"
+  ],
+  "expected_generic_failures": [
+    "wrong return type (returns measurement counts instead of circuit)",
+    "missing imports",
+    "wrong number of qubits"
+  ],
+  "source_inspiration": "Original — Tier-5 full-algorithm prompt. 2-qubit Grover with 1 iteration is the simplest non-trivial Grover example and has the property that it deterministically reaches the marked state."
+}

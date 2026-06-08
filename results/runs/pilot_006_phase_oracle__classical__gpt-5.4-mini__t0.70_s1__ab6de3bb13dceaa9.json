@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "classical",
+  "provider": "openai",
+  "model_id": "gpt-5.4-mini",
+  "display_name": "GPT-5.4 Mini",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 1.056124210357666,
+  "response": "```python\nimport numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n    return np.diag([1, 1, 1, 1, 1, 1, 1, -1])\n```",
+  "extracted_code": "import numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n    return np.diag([1, 1, 1, 1, 1, 1, 1, -1])\n",
+  "error": null
+}

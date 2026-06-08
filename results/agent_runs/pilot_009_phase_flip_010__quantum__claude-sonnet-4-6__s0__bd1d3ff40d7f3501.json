@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_009_phase_flip_010",
+  "half": "quantum",
+  "model": "Claude Sonnet 4.6",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # We want to flip the phase of |010> where q0=0, q1=1, q2=0\n    # Strategy: flip q0 and q2 (so |010> -> |111>), apply CCZ, flip back\n    \n    # Flip q0 (to convert 0->1 for q0)\n    qc.x(0)\n    # Flip q2 (to convert 0->1 for q2)\n    qc.x(2)\n    \n    # Now |010> in original = |111> in new basis\n    # Apply CCZ (Toffoli + H) to flip phase of |111>\n    # CCZ can be done with H on target then CCX then H on target\n    qc.h(1)\n    qc.ccx(0, 2, 1)\n    qc.h(1)\n    \n    # Flip q0 and q2 back\n    qc.x(0)\n    qc.x(2)\n    \n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # We want to flip the phase of |010> where q0=0, q1=1, q2=0\n    # Strategy: flip q0 and q2 (so |010> -> |111>), apply CCZ, flip back\n    \n    # Flip q0 (to convert 0->1 for q0)\n    qc.x(0)\n    # Flip q2 (to convert 0->1 for q2)\n    qc.x(2)\n    \n    # Now |010> in original = |111> in new basis\n    # Apply CCZ (Toffoli + H) to flip phase of |111>\n    # CCZ can be done with H on target then CCX then H on target\n    qc.h(1)\n    qc.ccx(0, 2, 1)\n    qc.h(1)\n    \n    # Flip q0 and q2 back\n    qc.x(0)\n    qc.x(2)\n    \n    return qc\n```"
+    }
+  ]
+}

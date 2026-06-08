@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_002_biased_super",
+  "half": "quantum",
+  "provider": "openai",
+  "model_id": "gpt-5.4-mini",
+  "display_name": "GPT-5.4 Mini",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 1.8533687591552734,
+  "response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef prepare_biased(probs: list[float]) -> QuantumCircuit:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state\n\n        bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i )\n\n    starting from |0>^{\\u2297 n}, where the index i refers to qubit i in standard Qiskit qubit ordering (qubit 0 is the least-significant bit of the resulting Statevector index).\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A QuantumCircuit on len(probs) qubits whose final state is the requested product state.\n    \"\"\"\n    n = len(probs)\n    qc = QuantumCircuit(n)\n    for i, p in enumerate(probs):\n        if p < 0 or p > 1:\n            raise ValueError(f\"Probability at index {i} must be in [0, 1], got {p}.\")\n        theta = 2 * np.arcsin(np.sqrt(p))\n        qc.ry(theta, i)\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef prepare_biased(probs: list[float]) -> QuantumCircuit:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return an n-qubit QuantumCircuit that prepares the separable state\n\n        bigotimes_{i=0}^{n-1} ( sqrt(1 - p_i) |0>_i + sqrt(p_i) |1>_i )\n\n    starting from |0>^{\\u2297 n}, where the index i refers to qubit i in standard Qiskit qubit ordering (qubit 0 is the least-significant bit of the resulting Statevector index).\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A QuantumCircuit on len(probs) qubits whose final state is the requested product state.\n    \"\"\"\n    n = len(probs)\n    qc = QuantumCircuit(n)\n    for i, p in enumerate(probs):\n        if p < 0 or p > 1:\n            raise ValueError(f\"Probability at index {i} must be in [0, 1], got {p}.\")\n        theta = 2 * np.arcsin(np.sqrt(p))\n        qc.ry(theta, i)\n    return qc\n",
+  "error": null
+}

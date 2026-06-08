@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_012_bell_phi_minus",
+  "half": "quantum",
+  "model": "Claude Haiku 4.5",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2, name='Phi-')\n    \n    # Apply Hadamard to qubit 0 to create superposition: (|0> + |1>) / sqrt(2)\n    qc.h(0)\n    \n    # Apply CNOT with control=0 and target=1 to entangle\n    # This gives us: (|00> + |11>) / sqrt(2) (which is |Phi+>)\n    qc.cx(0, 1)\n    \n    # Apply Z gate to qubit 1 to introduce the minus sign\n    # Z|0> = |0>, Z|1> = -|1>\n    # This transforms |Phi+> = (|00> + |11>) / sqrt(2)\n    # into |Phi-> = (|00> - |11>) / sqrt(2)\n    qc.z(1)\n    \n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef prepare_phi_minus() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit that, applied to |00>, produces the Bell state\n\n        |Phi-> = (|00> - |11>) / sqrt(2)\n\n    in Qiskit's standard qubit ordering. Note the minus sign \u2014 this is *not* |Phi+>.\n    \"\"\"\n    qc = QuantumCircuit(2, name='Phi-')\n    \n    # Apply Hadamard to qubit 0 to create superposition: (|0> + |1>) / sqrt(2)\n    qc.h(0)\n    \n    # Apply CNOT with control=0 and target=1 to entangle\n    # This gives us: (|00> + |11>) / sqrt(2) (which is |Phi+>)\n    qc.cx(0, 1)\n    \n    # Apply Z gate to qubit 1 to introduce the minus sign\n    # Z|0> = |0>, Z|1> = -|1>\n    # This transforms |Phi+> = (|00> + |11>) / sqrt(2)\n    # into |Phi-> = (|00> - |11>) / sqrt(2)\n    qc.z(1)\n    \n    return qc\n```"
+    }
+  ]
+}

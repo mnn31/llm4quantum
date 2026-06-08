@@ -1,0 +1,865 @@
+prompt_id,half,tier,category,provider,model,temperature,seed,status,elapsed_seconds
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.0,0,PASS,2.106360912322998
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.5576999187469482
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.1478619575500488
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.2909460067749023
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.1287779808044434
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.5582261085510254
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.1326091289520264
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.0413329601287842
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Opus 4.7,0.0,0,PASS,3.0226030349731445
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Opus 4.7,0.7,0,PASS,2.1357979774475098
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Opus 4.7,0.7,1,PASS,2.11749005317688
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Opus 4.7,0.7,2,PASS,3.8410181999206543
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.304335832595825
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.3925390243530273
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.9594199657440186
+pilot_001_uniform_super,classical,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.7,2,PASS,1.9544649124145508
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,0.6833939552307129
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,0.7484281063079834
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,0.9288721084594727
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,0.7309622764587402
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.0,0,PASS,2.5382416248321533
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.7,0,PASS,1.1025140285491943
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.7,1,PASS,1.0424182415008545
+pilot_001_uniform_super,classical,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.7,2,PASS,1.0233099460601807
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.4 Mini,0.0,0,PASS,1.0635740756988525
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.4 Mini,0.7,0,PASS,1.195255994796753
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.4 Mini,0.7,1,PASS,1.0535597801208496
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.4 Mini,0.7,2,PASS,0.9215049743652344
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.5,0.0,0,PASS,1.9175379276275635
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.5,0.7,0,PASS,1.749319076538086
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.5,0.7,1,PASS,1.8741629123687744
+pilot_001_uniform_super,classical,1,uniform_state_application,openai,GPT-5.5,0.7,2,PASS,2.9942383766174316
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Llama-3.3-70B,0.0,0,PASS,0.49686598777770996
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Llama-3.3-70B,0.7,0,PASS,0.47565722465515137
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Llama-3.3-70B,0.7,1,PASS,0.4902069568634033
+pilot_001_uniform_super,classical,1,uniform_state_application,hf,Llama-3.3-70B,0.7,2,PASS,0.46755194664001465
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.0,0,PASS,2.010472059249878
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.5847241878509521
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.561230182647705
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Qwen2.5-Coder-32B,0.7,2,PASS,2.168818235397339
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.384127140045166
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.1357381343841553
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.2291760444641113
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.2206881046295166
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Opus 4.7,0.0,0,PASS,2.641394853591919
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Opus 4.7,0.7,0,PASS,2.4573137760162354
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Opus 4.7,0.7,1,PASS,4.362458944320679
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Opus 4.7,0.7,2,PASS,2.6834869384765625
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.4309229850769043
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.271713972091675
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.414616107940674
+pilot_001_uniform_super,quantum,1,uniform_state_application,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.3275840282440186
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,0.908066987991333
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,0.731374979019165
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,0.8402020931243896
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,0.8684577941894531
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.0,0,PASS,3.7587931156158447
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.7,0,PASS,1.5067789554595947
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.7,1,PASS,1.0876691341400146
+pilot_001_uniform_super,quantum,1,uniform_state_application,gemini,Gemini 2.5 Flash,0.7,2,PASS,1.0734360218048096
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.4 Mini,0.0,0,PASS,2.013049840927124
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.4 Mini,0.7,0,PASS,1.2220301628112793
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.4 Mini,0.7,1,PASS,1.233064889907837
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.4 Mini,0.7,2,PASS,1.2006919384002686
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.5,0.0,0,PASS,4.22929310798645
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.5,0.7,0,PASS,3.783518075942993
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.5,0.7,1,PASS,3.101548194885254
+pilot_001_uniform_super,quantum,1,uniform_state_application,openai,GPT-5.5,0.7,2,PASS,3.568370819091797
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Llama-3.3-70B,0.0,0,PASS,0.42786574363708496
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Llama-3.3-70B,0.7,0,PASS,0.5552189350128174
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Llama-3.3-70B,0.7,1,PASS,0.5358788967132568
+pilot_001_uniform_super,quantum,1,uniform_state_application,hf,Llama-3.3-70B,0.7,2,PASS,0.5875320434570312
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.0,0,PASS,5.150633811950684
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.7,0,FAIL,3.2918689250946045
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.7,1,PASS,3.0019781589508057
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.7,2,PASS,2.9170589447021484
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.0,0,PASS,2.1391348838806152
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.7,0,PASS,2.8123269081115723
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.7,1,PASS,2.022535800933838
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.7,2,PASS,2.4154791831970215
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.0,0,PASS,4.975507974624634
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.7,0,PASS,4.288935899734497
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.7,1,PASS,4.497633934020996
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.7,2,PASS,5.126926898956299
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.0,0,PASS,3.6261048316955566
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.7,0,PASS,3.5039329528808594
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.7,1,PASS,3.5699851512908936
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.7,2,PASS,3.553226947784424
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,1.4558122158050537
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,1.282871961593628
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,1.8450050354003906
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,1.240807056427002
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.0,0,PASS,1.9024372100830078
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.7,0,PASS,2.1951873302459717
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.7,1,PASS,1.9660768508911133
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.7,2,PASS,1.8996508121490479
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.0,0,PASS,1.7020478248596191
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.7,0,FAIL,1.7279739379882812
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.7,1,PASS,1.5915117263793945
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.7,2,PASS,1.6233291625976562
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.0,0,PASS,9.806521892547607
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.7,0,PASS,7.748117923736572
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.7,1,PASS,8.018606901168823
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.7,2,PASS,11.26472783088684
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.0,0,PASS,0.7932169437408447
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.7,0,PASS,0.7496738433837891
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.7,1,PASS,0.6971840858459473
+pilot_002_biased_super,classical,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.7,2,PASS,0.8012630939483643
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.0,0,PASS,4.223162889480591
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.7,0,PASS,2.5396769046783447
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.7,1,PASS,2.1468701362609863
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Qwen2.5-Coder-32B,0.7,2,PASS,3.1621789932250977
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.0,0,PASS,2.4238030910491943
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.7,0,PASS,2.989720106124878
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.7,1,PASS,2.567610025405884
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Haiku 4.5,0.7,2,PASS,2.83217716217041
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.0,0,PASS,3.980827808380127
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.7,0,PASS,3.6851589679718018
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.7,1,PASS,3.867556095123291
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Opus 4.7,0.7,2,PASS,3.8865957260131836
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.0,0,PASS,4.603334903717041
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.7,0,PASS,4.246448993682861
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.7,1,PASS,4.3753321170806885
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,anthropic,Claude Sonnet 4.6,0.7,2,PASS,4.179842233657837
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,2.2726337909698486
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,2.0992908477783203
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,2.4684998989105225
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,1.7755489349365234
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.0,0,PASS,7.555629253387451
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.7,0,PASS,3.8947861194610596
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.7,1,PASS,2.734373092651367
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,gemini,Gemini 2.5 Flash,0.7,2,PASS,2.0872600078582764
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.0,0,PASS,1.8388137817382812
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.7,0,PASS,1.7398579120635986
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.7,1,PASS,1.7238469123840332
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.4 Mini,0.7,2,PASS,1.8533687591552734
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.0,0,PASS,5.899135112762451
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.7,0,PASS,5.535896062850952
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.7,1,PASS,6.214338064193726
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,openai,GPT-5.5,0.7,2,PASS,4.838687896728516
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.0,0,PASS,0.6997129917144775
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.7,0,PASS,0.582643985748291
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.7,1,FAIL,0.704498291015625
+pilot_002_biased_super,quantum,2,parameterized_per_qubit_rotation,hf,Llama-3.3-70B,0.7,2,PASS,0.6335570812225342
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.575516939163208
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.0331337451934814
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,1,PASS,0.989591121673584
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,2,PASS,0.969677209854126
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.0,0,PASS,0.9194672107696533
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.0220849514007568
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,1,PASS,0.848365068435669
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,2,PASS,0.8974473476409912
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.0,0,PASS,2.4257516860961914
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,0,PASS,2.2022409439086914
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,1,PASS,2.350466012954712
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,2,PASS,3.7987217903137207
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.9455349445343018
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.9517319202423096
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.106600761413574
+pilot_003_bell_state,classical,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.1128408908843994
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,1.4866018295288086
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,0.7120368480682373
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,0.5879461765289307
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,1.1205639839172363
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.0,0,PASS,0.8558640480041504
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,0,PASS,0.8542819023132324
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,1,PASS,0.869312047958374
+pilot_003_bell_state,classical,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,2,PASS,1.5431580543518066
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.0,0,PASS,0.8744359016418457
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.7,0,PASS,0.8760120868682861
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.7,1,PASS,0.9963650703430176
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.7,2,PASS,1.3358232975006104
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.5,0.0,0,PASS,1.9246399402618408
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.5,0.7,0,PASS,1.6123299598693848
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.5,0.7,1,PASS,2.085820198059082
+pilot_003_bell_state,classical,3,two_qubit_entanglement,openai,GPT-5.5,0.7,2,PASS,1.641463041305542
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.0,0,PASS,0.3930552005767822
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.7,0,PASS,0.4638190269470215
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.7,1,PASS,0.48888230323791504
+pilot_003_bell_state,classical,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.7,2,PASS,0.3476581573486328
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.0,0,PASS,2.660390853881836
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.6250650882720947
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,1,PASS,48.59332609176636
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,2,PASS,3.0813660621643066
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.1699600219726562
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.1153128147125244
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.4717118740081787
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.1212759017944336
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.0,0,PASS,2.4305570125579834
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,0,PASS,2.2211859226226807
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,1,PASS,3.512869119644165
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,2,PASS,4.162374973297119
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.144320011138916
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.0594241619110107
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.221524953842163
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.080700159072876
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,1.456277847290039
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,1.0096502304077148
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,0.7647390365600586
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,0.8302290439605713
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.0,0,PASS,1.099196195602417
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,0,PASS,1.1111321449279785
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,1,PASS,1.171985149383545
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,2,PASS,0.9843430519104004
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.0,0,PASS,1.2775652408599854
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.7,0,PASS,0.8583040237426758
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.7,1,PASS,1.008868932723999
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.4 Mini,0.7,2,PASS,0.8893864154815674
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.5,0.0,0,PASS,2.184919834136963
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.5,0.7,0,PASS,3.9778449535369873
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.5,0.7,1,PASS,1.7255771160125732
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,openai,GPT-5.5,0.7,2,PASS,1.666118860244751
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.0,0,PASS,0.4690818786621094
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.7,0,PASS,0.5375349521636963
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.7,1,PASS,0.5177528858184814
+pilot_003_bell_state,quantum,3,two_qubit_entanglement,hf,Llama-3.3-70B,0.7,2,PASS,0.47361016273498535
+pilot_004_qft3,classical,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.0,0,PASS,6.814558267593384
+pilot_004_qft3,classical,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.7,0,PASS,3.26954984664917
+pilot_004_qft3,classical,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.7,1,PASS,2.6497750282287598
+pilot_004_qft3,classical,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.7,2,PASS,21.639798879623413
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.7995409965515137
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.7393348217010498
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.7220079898834229
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.94688081741333
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Opus 4.7,0.0,0,PASS,3.8951828479766846
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Opus 4.7,0.7,0,PASS,3.8045082092285156
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Opus 4.7,0.7,1,PASS,5.984975814819336
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Opus 4.7,0.7,2,PASS,3.1210219860076904
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.0,0,PASS,4.200908899307251
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.7,0,PASS,4.593165159225464
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.7,1,PASS,3.783468008041382
+pilot_004_qft3,classical,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.7,2,PASS,4.536134243011475
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,1.264488935470581
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,1.1274170875549316
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,18.763592004776
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,1.0983331203460693
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash,0.0,0,PASS,1.6959731578826904
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash,0.7,0,PASS,1.862828254699707
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash,0.7,1,PASS,7.354818105697632
+pilot_004_qft3,classical,4,fourier_transform,gemini,Gemini 2.5 Flash,0.7,2,PASS,1.6739521026611328
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.4 Mini,0.0,0,PASS,1.893486738204956
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.4 Mini,0.7,0,PASS,1.7609772682189941
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.4 Mini,0.7,1,PASS,1.8319077491760254
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.4 Mini,0.7,2,PASS,2.4545559883117676
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.5,0.0,0,PASS,5.812169075012207
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.5,0.7,0,PASS,3.9903578758239746
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.5,0.7,1,PASS,3.848222017288208
+pilot_004_qft3,classical,4,fourier_transform,openai,GPT-5.5,0.7,2,PASS,4.870726108551025
+pilot_004_qft3,classical,4,fourier_transform,hf,Llama-3.3-70B,0.0,0,PASS,0.6512761116027832
+pilot_004_qft3,classical,4,fourier_transform,hf,Llama-3.3-70B,0.7,0,PASS,0.6072161197662354
+pilot_004_qft3,classical,4,fourier_transform,hf,Llama-3.3-70B,0.7,1,PASS,0.8528780937194824
+pilot_004_qft3,classical,4,fourier_transform,hf,Llama-3.3-70B,0.7,2,PASS,0.74452805519104
+pilot_004_qft3,quantum,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.0,0,FAIL,6.1818859577178955
+pilot_004_qft3,quantum,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.7,0,FAIL,62.747307777404785
+pilot_004_qft3,quantum,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.7,1,FAIL,3.909140110015869
+pilot_004_qft3,quantum,4,fourier_transform,hf,Qwen2.5-Coder-32B,0.7,2,FAIL,3.879272222518921
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Haiku 4.5,0.0,0,PASS,3.478738784790039
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Haiku 4.5,0.7,0,FAIL,3.2114617824554443
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Haiku 4.5,0.7,1,FAIL,2.6075847148895264
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Haiku 4.5,0.7,2,FAIL,2.997797966003418
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Opus 4.7,0.0,0,PASS,4.233381271362305
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Opus 4.7,0.7,0,PASS,3.106265068054199
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Opus 4.7,0.7,1,PASS,3.2276318073272705
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Opus 4.7,0.7,2,PASS,3.831489086151123
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.0,0,PASS,7.78272271156311
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.7,0,PASS,5.366153240203857
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.7,1,PASS,7.78714919090271
+pilot_004_qft3,quantum,4,fourier_transform,anthropic,Claude Sonnet 4.6,0.7,2,PASS,10.179382801055908
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.0,0,FAIL,1.574160099029541
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.7,0,FAIL,1.486800193786621
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.7,1,FAIL,1.3519299030303955
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash-Lite,0.7,2,FAIL,1.5740599632263184
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash,0.0,0,PASS,2.2280490398406982
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash,0.7,0,PASS,2.468956232070923
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash,0.7,1,PASS,7.2684900760650635
+pilot_004_qft3,quantum,4,fourier_transform,gemini,Gemini 2.5 Flash,0.7,2,PASS,44.7909049987793
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.4 Mini,0.0,0,FAIL,2.2710161209106445
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.4 Mini,0.7,0,PASS,2.094712018966675
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.4 Mini,0.7,1,FAIL,2.133815050125122
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.4 Mini,0.7,2,PASS,2.2735049724578857
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.5,0.0,0,PASS,23.808024883270264
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.5,0.7,0,PASS,20.65755009651184
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.5,0.7,1,PASS,37.658071756362915
+pilot_004_qft3,quantum,4,fourier_transform,openai,GPT-5.5,0.7,2,PASS,39.543034076690674
+pilot_004_qft3,quantum,4,fourier_transform,hf,Llama-3.3-70B,0.0,0,PASS,0.9091079235076904
+pilot_004_qft3,quantum,4,fourier_transform,hf,Llama-3.3-70B,0.7,0,FAIL,0.9610121250152588
+pilot_004_qft3,quantum,4,fourier_transform,hf,Llama-3.3-70B,0.7,1,FAIL,1.1335968971252441
+pilot_004_qft3,quantum,4,fourier_transform,hf,Llama-3.3-70B,0.7,2,FAIL,1.1035420894622803
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.8497369289398193
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.2296972274780273
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.5183441638946533
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.2345430850982666
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.0216090679168701
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.0218510627746582
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.0228369235992432
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,2,PASS,0.9204740524291992
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.0,0,PASS,2.4815239906311035
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,0,PASS,2.372720241546631
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,1,PASS,2.433400869369507
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,2,PASS,2.2153148651123047
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.8789591789245605
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.87577223777771
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.9821770191192627
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.1712398529052734
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,0.8214330673217773
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,0.9178140163421631
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,18.159244060516357
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,1.1240019798278809
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.0,0,PASS,0.9919312000274658
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.794227838516235
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.90116477012634
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.92136812210083
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.0,0,PASS,1.5174689292907715
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.7,0,PASS,1.5784640312194824
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.7,1,PASS,1.0225729942321777
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.7,2,PASS,1.2216849327087402
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.5,0.0,0,PASS,3.1597187519073486
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.5,0.7,0,PASS,2.786829948425293
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.5,0.7,1,PASS,2409.426894903183
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,openai,GPT-5.5,0.7,2,PASS,3.193927049636841
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.0,0,PASS,0.7251021862030029
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.7,0,PASS,0.42446112632751465
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.7,1,PASS,0.48287510871887207
+pilot_005_ghz3,classical,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.7,2,PASS,0.4988858699798584
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.786670207977295
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.6326463222503662
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.5337419509887695
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.6349217891693115
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.7820496559143066
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.6184179782867432
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.7052500247955322
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.7835018634796143
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.0,0,PASS,3.3730828762054443
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,0,PASS,2.181497097015381
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,1,PASS,2.2774877548217773
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Opus 4.7,0.7,2,PASS,2.3523497581481934
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.2207629680633545
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.1006672382354736
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.241414785385132
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.181173801422119
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,0.6949968338012695
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,6.098098278045654
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,6.216808319091797
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,0.9871816635131836
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.0,0,PASS,1.2349262237548828
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,0,PASS,6.289482116699219
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,1,PASS,6.310983896255493
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,gemini,Gemini 2.5 Flash,0.7,2,PASS,1.411808729171753
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.0,0,PASS,1.1361117362976074
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.7,0,PASS,2.2324650287628174
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.7,1,PASS,1.3152310848236084
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.4 Mini,0.7,2,PASS,1.0283000469207764
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.5,0.0,0,PASS,4.3416218757629395
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.5,0.7,0,PASS,4.551044940948486
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.5,0.7,1,PASS,2.898797035217285
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,openai,GPT-5.5,0.7,2,PASS,3.02937912940979
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.0,0,PASS,1.4082307815551758
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.7,0,PASS,1.3497450351715088
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.7,1,PASS,1.6091210842132568
+pilot_005_ghz3,quantum,3,multi_qubit_entanglement,hf,Llama-3.3-70B,0.7,2,PASS,0.9154081344604492
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Qwen2.5-Coder-32B,0.0,0,PASS,2.645693302154541
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.6505441665649414
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Qwen2.5-Coder-32B,0.7,1,PASS,2.1198060512542725
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Qwen2.5-Coder-32B,0.7,2,PASS,2.097985029220581
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.069580078125
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.0335009098052979
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Haiku 4.5,0.7,1,PASS,0.9143519401550293
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Haiku 4.5,0.7,2,PASS,0.99654221534729
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Opus 4.7,0.0,0,PASS,2.1271018981933594
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Opus 4.7,0.7,0,PASS,2.1295390129089355
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Opus 4.7,0.7,1,PASS,1.9214649200439453
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Opus 4.7,0.7,2,PASS,2.0934231281280518
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.8320298194885254
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.882908821105957
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.962301254272461
+pilot_006_phase_oracle,classical,4,phase_marking,anthropic,Claude Sonnet 4.6,0.7,2,PASS,1.9018528461456299
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,0.7577159404754639
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,1.0448849201202393
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.7,1,PASS,1.296247959136963
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.7,2,PASS,0.9328210353851318
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash,0.0,0,PASS,1.1710400581359863
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash,0.7,0,PASS,1.0506110191345215
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash,0.7,1,PASS,2.299024820327759
+pilot_006_phase_oracle,classical,4,phase_marking,gemini,Gemini 2.5 Flash,0.7,2,PASS,0.9748318195343018
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.4 Mini,0.0,0,PASS,1.357799768447876
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.4 Mini,0.7,0,PASS,0.9133760929107666
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.4 Mini,0.7,1,PASS,1.056124210357666
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.4 Mini,0.7,2,PASS,1.2983558177947998
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.5,0.0,0,PASS,2.089622974395752
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.5,0.7,0,PASS,2.6860170364379883
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.5,0.7,1,PASS,2.11562180519104
+pilot_006_phase_oracle,classical,4,phase_marking,openai,GPT-5.5,0.7,2,PASS,1.8523037433624268
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Llama-3.3-70B,0.0,0,PASS,0.4933168888092041
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Llama-3.3-70B,0.7,0,PASS,0.4135019779205322
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Llama-3.3-70B,0.7,1,PASS,0.5437839031219482
+pilot_006_phase_oracle,classical,4,phase_marking,hf,Llama-3.3-70B,0.7,2,PASS,0.4054868221282959
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Qwen2.5-Coder-32B,0.0,0,FAIL,3.395554780960083
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Qwen2.5-Coder-32B,0.7,0,FAIL,9.290968894958496
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Qwen2.5-Coder-32B,0.7,1,PASS,10.62218189239502
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Qwen2.5-Coder-32B,0.7,2,FAIL,32.68318223953247
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Haiku 4.5,0.0,0,FAIL,6.436528921127319
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Haiku 4.5,0.7,0,PASS,7.198277950286865
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Haiku 4.5,0.7,1,PASS,7844.364312887192
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Haiku 4.5,0.7,2,FAIL,10.087096929550171
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Opus 4.7,0.0,0,PASS,2.293471097946167
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Opus 4.7,0.7,0,PASS,2.191822052001953
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Opus 4.7,0.7,1,PASS,2.780302047729492
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Opus 4.7,0.7,2,PASS,2.152801990509033
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Sonnet 4.6,0.0,0,PASS,4.176072835922241
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Sonnet 4.6,0.7,0,PASS,6327.776160955429
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Sonnet 4.6,0.7,1,PASS,4.782356023788452
+pilot_006_phase_oracle,quantum,4,phase_marking,anthropic,Claude Sonnet 4.6,0.7,2,PASS,3.9950881004333496
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.67355918884277
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.7,0,FAIL,10.271655082702637
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.654759883880615
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.685194969177246
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash,0.0,0,PASS,4.942694902420044
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash,0.7,0,PASS,7.429581880569458
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.77580213546753
+pilot_006_phase_oracle,quantum,4,phase_marking,gemini,Gemini 2.5 Flash,0.7,2,FAIL,12.01441216468811
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.4 Mini,0.0,0,PASS,1.3401720523834229
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.4 Mini,0.7,0,PASS,1.207869052886963
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.4 Mini,0.7,1,PASS,1.3664190769195557
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.4 Mini,0.7,2,PASS,1.2781617641448975
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.5,0.0,0,PASS,5.979469060897827
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.5,0.7,0,PASS,5.126346111297607
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.5,0.7,1,PASS,5.287742853164673
+pilot_006_phase_oracle,quantum,4,phase_marking,openai,GPT-5.5,0.7,2,PASS,5.979169130325317
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Llama-3.3-70B,0.0,0,FAIL,0.6169977188110352
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Llama-3.3-70B,0.7,0,FAIL,0.6483089923858643
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Llama-3.3-70B,0.7,1,FAIL,0.6355528831481934
+pilot_006_phase_oracle,quantum,4,phase_marking,hf,Llama-3.3-70B,0.7,2,FAIL,0.7968778610229492
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.6869759559631348
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.3748607635498047
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.4000277519226074
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.4783270359039307
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.0,0,PASS,0.753230094909668
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.7,0,PASS,0.7780728340148926
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.0242629051208496
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.419734001159668
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.0,0,PASS,2.49261212348938
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.7,0,PASS,1.8448739051818848
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.7,1,PASS,1.803142786026001
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.7,2,PASS,1.7845349311828613
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.7409510612487793
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.8140668869018555
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.8702259063720703
+pilot_007_grover2,classical,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.7,2,PASS,1.838104009628296
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,43.23901605606079
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.713340044021606
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.71833515167236
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.74567914009094
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.0,0,PASS,6.256096839904785
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.80449295043945
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.77539420127869
+pilot_007_grover2,classical,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.7,2,ERR,43.40136790275574
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.0,0,PASS,1.3351080417633057
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.7,0,PASS,0.930729866027832
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.7,1,PASS,1.1646499633789062
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.7,2,PASS,0.9064702987670898
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.5,0.0,0,PASS,2.06418776512146
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.5,0.7,0,PASS,1.6306490898132324
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.5,0.7,1,PASS,1.5665202140808105
+pilot_007_grover2,classical,5,full_algorithm_grover,openai,GPT-5.5,0.7,2,PASS,1.5979630947113037
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Llama-3.3-70B,0.0,0,PASS,0.39927124977111816
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Llama-3.3-70B,0.7,0,PASS,0.4599609375
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Llama-3.3-70B,0.7,1,PASS,0.510502815246582
+pilot_007_grover2,classical,5,full_algorithm_grover,hf,Llama-3.3-70B,0.7,2,PASS,0.46683311462402344
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.0,0,PASS,3.2298948764801025
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.7,0,PASS,2.7607290744781494
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.7,1,PASS,4.229238986968994
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Qwen2.5-Coder-32B,0.7,2,PASS,4.145678997039795
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.0,0,PASS,2.4207651615142822
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.7,0,PASS,2.525132656097412
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.7,1,PASS,2.365468978881836
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Haiku 4.5,0.7,2,PASS,2.80251407623291
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.0,0,PASS,4.643276929855347
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.7,0,PASS,3.217046022415161
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.7,1,PASS,3.529078960418701
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Opus 4.7,0.7,2,PASS,3.3536229133605957
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.0,0,PASS,4.399837970733643
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.7,0,PASS,4.3561742305755615
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.7,1,PASS,4.154613018035889
+pilot_007_grover2,quantum,5,full_algorithm_grover,anthropic,Claude Sonnet 4.6,0.7,2,PASS,4.372314929962158
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.0,0,PASS,1.6262421607971191
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.7,0,PASS,6.820382833480835
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.71457386016846
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.74410080909729
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.0,0,ERR,42.912678241729736
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.878581047058105
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.875181913375854
+pilot_007_grover2,quantum,5,full_algorithm_grover,gemini,Gemini 2.5 Flash,0.7,2,PASS,45.80691885948181
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.0,0,PASS,2.1468281745910645
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.7,0,PASS,1.8049421310424805
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.7,1,PASS,1.7719857692718506
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.4 Mini,0.7,2,PASS,1.985177993774414
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.5,0.0,0,PASS,4.146805047988892
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.5,0.7,0,PASS,3.358001232147217
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.5,0.7,1,PASS,4.301597833633423
+pilot_007_grover2,quantum,5,full_algorithm_grover,openai,GPT-5.5,0.7,2,PASS,4.090788125991821
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Llama-3.3-70B,0.0,0,PASS,0.733626127243042
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Llama-3.3-70B,0.7,0,PASS,0.7849788665771484
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Llama-3.3-70B,0.7,1,PASS,0.8258538246154785
+pilot_007_grover2,quantum,5,full_algorithm_grover,hf,Llama-3.3-70B,0.7,2,PASS,0.8655641078948975
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.4750487804412842
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.2874023914337158
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.3951129913330078
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.2978050708770752
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.0,0,PASS,0.9178659915924072
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.7,0,PASS,0.9870200157165527
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.0564043521881104
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.0243630409240723
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.0,0,PASS,2.202138900756836
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.7,0,PASS,2.2008931636810303
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.7,1,PASS,2.0631251335144043
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.7,2,PASS,2.1721091270446777
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.136566162109375
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.002163887023926
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.947793960571289
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.035550355911255
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.82505989074707
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.80504608154297
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.64305591583252
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.73378777503967
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.12604904174805
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.88558316230774
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.81977915763855
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.7,2,ERR,43.41827082633972
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.0,0,PASS,1.2943532466888428
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.7,0,PASS,0.896676778793335
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.7,1,PASS,0.906256914138794
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.7,2,PASS,1.2871580123901367
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.0,0,PASS,3.0879929065704346
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.7,0,PASS,2.763749837875366
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.7,1,PASS,2.5458521842956543
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.7,2,PASS,1.9199950695037842
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.0,0,PASS,0.43604183197021484
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.7,0,PASS,0.5333271026611328
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.7,1,PASS,0.38109898567199707
+pilot_008_ghz4,classical,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.7,2,PASS,0.5201289653778076
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.0,0,PASS,2.217590808868408
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.9396147727966309
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.562337875366211
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.5473182201385498
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.6472179889678955
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.5730862617492676
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.9093430042266846
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.6425042152404785
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.0,0,PASS,2.496755838394165
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.7,0,PASS,2.5925188064575195
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.7,1,PASS,2.8212950229644775
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Opus 4.7,0.7,2,PASS,2.462317943572998
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.2293121814727783
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.363926887512207
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.2026710510253906
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.109297752380371
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.7090528011322
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.651482820510864
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.809741258621216
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.75348711013794
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.0,0,ERR,42.9186577796936
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.919015884399414
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.964792013168335
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.848464012145996
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.0,0,PASS,1.2060530185699463
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.7,0,PASS,1.0570600032806396
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.7,1,PASS,1.0765650272369385
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.4 Mini,0.7,2,PASS,1.0865428447723389
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.0,0,PASS,4.058889389038086
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.7,0,PASS,3.2665438652038574
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.7,1,PASS,3.271704912185669
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,openai,GPT-5.5,0.7,2,PASS,3.362597942352295
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.0,0,PASS,0.6845250129699707
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.7,0,PASS,0.6085770130157471
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.7,1,PASS,0.4916987419128418
+pilot_008_ghz4,quantum,3,multi_qubit_entanglement_extended,hf,Llama-3.3-70B,0.7,2,PASS,0.9503459930419922
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.484884262084961
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.3286800384521484
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.3194859027862549
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.4362330436706543
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.0,0,PASS,0.8118209838867188
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.2287659645080566
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.7,1,PASS,1.0234801769256592
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.7,2,PASS,0.8381650447845459
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.0,0,PASS,1.806138038635254
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.7,0,PASS,1.7213339805603027
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.7,1,PASS,1.9237861633300781
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.7,2,PASS,1.6900901794433594
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.6918919086456299
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.669550895690918
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.6752960681915283
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.7,2,PASS,1.996241807937622
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.68105483055115
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.74178385734558
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.68617081642151
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,43.80459117889404
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.98514986038208
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.86507511138916
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.7,1,ERR,43.7060809135437
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.80447602272034
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.0,0,PASS,1.0996968746185303
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.7,0,PASS,1.0461931228637695
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.7,1,PASS,1.990778923034668
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.7,2,PASS,1.0240671634674072
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.5,0.0,0,PASS,2.3442060947418213
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.5,0.7,0,PASS,2.8677690029144287
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.5,0.7,1,PASS,1.8532941341400146
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,openai,GPT-5.5,0.7,2,PASS,2.233245849609375
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.0,0,PASS,0.4706001281738281
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.7,0,PASS,0.5183548927307129
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.7,1,PASS,0.3058140277862549
+pilot_009_phase_flip_010,classical,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.7,2,PASS,0.4723179340362549
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.0,0,FAIL,3.502289056777954
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.7,0,FAIL,2.7822206020355225
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.7,1,FAIL,3.22495174407959
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Qwen2.5-Coder-32B,0.7,2,FAIL,3.2763779163360596
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.0,0,FAIL,5.299300909042358
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.7,0,PASS,6.497838020324707
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.7,1,PASS,5.840445041656494
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Haiku 4.5,0.7,2,FAIL,6.263941049575806
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.0,0,FAIL,7.421848773956299
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.7,0,PASS,3.899355888366699
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.7,1,PASS,6.728806734085083
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Opus 4.7,0.7,2,FAIL,6.557834148406982
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.0,0,PASS,6.133505821228027
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.7,0,PASS,5.907564878463745
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.7,1,PASS,4.917769908905029
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,anthropic,Claude Sonnet 4.6,0.7,2,PASS,5.617717027664185
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.76000094413757
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.777267932891846
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,43.239619970321655
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,43.40719509124756
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.0,0,ERR,42.94915819168091
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.85262584686279
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.909290075302124
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,gemini,Gemini 2.5 Flash,0.7,2,FAIL,14.003821849822998
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.0,0,FAIL,1.5030958652496338
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.7,0,FAIL,1.4256103038787842
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.7,1,FAIL,1.2356090545654297
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.4 Mini,0.7,2,PASS,9.274311065673828
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.5,0.0,0,PASS,31.057230234146118
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.5,0.7,0,PASS,12.960871934890747
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.5,0.7,1,PASS,27.151160717010498
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,openai,GPT-5.5,0.7,2,PASS,42.233957052230835
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.0,0,FAIL,0.5975341796875
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.7,0,FAIL,0.6113758087158203
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.7,1,FAIL,0.614307165145874
+pilot_009_phase_flip_010,quantum,4,phase_marking_alternate_state,hf,Llama-3.3-70B,0.7,2,FAIL,0.6517298221588135
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.0,0,PASS,6.1909520626068115
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.7,0,PASS,2.930755138397217
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.7,1,PASS,6.186558961868286
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.7,2,PASS,3.3598740100860596
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.0,0,PASS,3.384324073791504
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.3634319305419922
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.7,1,PASS,2.331254005432129
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.7,2,PASS,2.8596248626708984
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.0,0,PASS,5.35557222366333
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.7,0,PASS,4.015980243682861
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.7,1,PASS,2.859650135040283
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.7,2,PASS,8.640732288360596
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.921956777572632
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.9787919521331787
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.889537811279297
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.7,2,PASS,3.012108087539673
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.79408001899719
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.78689408302307
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.85203790664673
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.70379090309143
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.02893114089966
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.885185956954956
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.872822999954224
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.86227607727051
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.0,0,PASS,1.6591920852661133
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.7,0,PASS,1.7448298931121826
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.7,1,PASS,1.6594328880310059
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.7,2,PASS,1.3698129653930664
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.5,0.0,0,PASS,6.331783056259155
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.5,0.7,0,PASS,5.487335920333862
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.5,0.7,1,PASS,5.333018779754639
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,openai,GPT-5.5,0.7,2,PASS,5.490453004837036
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.0,0,PASS,0.7334170341491699
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.7,0,PASS,0.792935848236084
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.7,1,PASS,0.6992812156677246
+pilot_010_toffoli_decomp,classical,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.7,2,PASS,1.3266291618347168
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.0,0,FAIL,6.967729091644287
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.7,0,FAIL,30.316910982131958
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.7,1,FAIL,32.04201102256775
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Qwen2.5-Coder-32B,0.7,2,FAIL,4.561133146286011
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.0,0,FAIL,3.235522985458374
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.7,0,FAIL,3.008512020111084
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.7,1,FAIL,3.1474721431732178
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Haiku 4.5,0.7,2,PASS,2.8603439331054688
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.0,0,PASS,3.4667298793792725
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.7,0,PASS,4.276923179626465
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.7,1,PASS,3.929940938949585
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Opus 4.7,0.7,2,PASS,3.2185819149017334
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.0,0,PASS,4.502830743789673
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.7,0,PASS,4.442133188247681
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.7,1,PASS,4.616109848022461
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,anthropic,Claude Sonnet 4.6,0.7,2,PASS,4.438924074172974
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.64989876747131
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.63809585571289
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.65584111213684
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.65019989013672
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.14895510673523
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.97184205055237
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.84835410118103
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,gemini,Gemini 2.5 Flash,0.7,2,ERR,43.56446981430054
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.0,0,FAIL,1.7437031269073486
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.7,0,FAIL,2.062952995300293
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.7,1,FAIL,1.952516794204712
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.4 Mini,0.7,2,PASS,1.9430201053619385
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.5,0.0,0,PASS,21.031829833984375
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.5,0.7,0,PASS,18.067707061767578
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.5,0.7,1,PASS,29.39502787590027
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,openai,GPT-5.5,0.7,2,PASS,26.858577966690063
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.0,0,FAIL,0.8066439628601074
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.7,0,FAIL,0.8576290607452393
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.7,1,FAIL,0.9922330379486084
+pilot_010_toffoli_decomp,quantum,4,decomposition_to_primitives,hf,Llama-3.3-70B,0.7,2,FAIL,0.9929699897766113
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.4405839443206787
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.320929765701294
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.3509528636932373
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.2883272171020508
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.0,0,PASS,0.9141979217529297
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.7,0,PASS,1.0353541374206543
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.7,1,PASS,0.9707660675048828
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.7,2,PASS,0.8663220405578613
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.0,0,PASS,2.174532651901245
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.7,0,PASS,2.119211196899414
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.7,1,PASS,2.1894400119781494
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.7,2,PASS,1.97231125831604
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.655634880065918
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.8449358940124512
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.7,1,PASS,1.7332279682159424
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.7,2,PASS,1.8777568340301514
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.74452519416809
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,43.04296898841858
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.74118185043335
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.677831172943115
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.152403116226196
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.7,0,ERR,43.10858869552612
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.856621742248535
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.79671812057495
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.0,0,PASS,4.197200775146484
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.7,0,PASS,0.9533720016479492
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.7,1,PASS,0.9359030723571777
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.7,2,PASS,1.7372076511383057
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.0,0,PASS,2.2327880859375
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.7,0,PASS,1.9657402038574219
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.7,1,PASS,1.994913101196289
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.7,2,PASS,3.4171810150146484
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.0,0,PASS,0.6373288631439209
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.7,0,PASS,0.5470101833343506
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.7,1,PASS,0.4911181926727295
+pilot_011_grover2_mark10,classical,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.7,2,PASS,0.49137115478515625
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.0,0,FAIL,30.663969039916992
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.7,0,PASS,13.621928930282593
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.7,1,PASS,15.56703519821167
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Qwen2.5-Coder-32B,0.7,2,PASS,13.521270036697388
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.0,0,PASS,3.45522403717041
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.7,0,PASS,3.078646183013916
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.7,1,PASS,3.157625198364258
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Haiku 4.5,0.7,2,PASS,3.7836337089538574
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.0,0,PASS,3.7115671634674072
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.7,0,PASS,3.757106065750122
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.7,1,PASS,4.6680638790130615
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Opus 4.7,0.7,2,PASS,3.683159828186035
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.0,0,PASS,5.609262943267822
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.7,0,PASS,5.569327116012573
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.7,1,PASS,5.3500120639801025
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,anthropic,Claude Sonnet 4.6,0.7,2,PASS,5.207290887832642
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.66617488861084
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.74861001968384
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.86801195144653
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.75953006744385
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.28768801689148
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.818071126937866
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.7,1,ERR,43.20855712890625
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,gemini,Gemini 2.5 Flash,0.7,2,ERR,43.312899112701416
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.0,0,PASS,2.7620739936828613
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.7,0,PASS,2.0120158195495605
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.7,1,PASS,1.9397499561309814
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.4 Mini,0.7,2,PASS,2.1357510089874268
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.0,0,PASS,11.519872188568115
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.7,0,PASS,13.302878141403198
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.7,1,PASS,12.847037076950073
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,openai,GPT-5.5,0.7,2,PASS,11.715422868728638
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.0,0,FAIL,1.200334072113037
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.7,0,FAIL,1.0174791812896729
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.7,1,FAIL,0.789912223815918
+pilot_011_grover2_mark10,quantum,5,full_algorithm_grover_alternate_marked,hf,Llama-3.3-70B,0.7,2,FAIL,0.8206241130828857
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.0,0,PASS,1.6348762512207031
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.7,0,PASS,1.348496913909912
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.44510817527771
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.7,2,PASS,1.3317759037017822
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.0,0,PASS,1.2663118839263916
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.7,0,PASS,0.8588252067565918
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.7,1,PASS,0.9269590377807617
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.1224548816680908
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.0,0,PASS,2.440855026245117
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.7,0,PASS,1.9967448711395264
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.7,1,PASS,2.0646579265594482
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.7,2,PASS,2.2500338554382324
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.0,0,PASS,1.9518167972564697
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.7,0,PASS,1.86562180519104
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.0625181198120117
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.011564016342163
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.707151889801025
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.72256898880005
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.72764992713928
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.84849834442139
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.08947515487671
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.86673092842102
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.758718967437744
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.80054020881653
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.0,0,PASS,1.1234397888183594
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.7,0,PASS,1.0598499774932861
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.7,1,PASS,1.0521807670593262
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.7,2,PASS,1.1553893089294434
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.0,0,PASS,4.048301935195923
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.7,0,PASS,2.0841457843780518
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.7,1,PASS,3.0626049041748047
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.7,2,PASS,1.8414311408996582
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.0,0,PASS,0.3858499526977539
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.7,0,PASS,0.4621429443359375
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.7,1,PASS,0.4406571388244629
+pilot_012_bell_phi_minus,classical,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.7,2,ERR,0.12001419067382812
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.0,0,FAIL,2.304737091064453
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.7,0,FAIL,1.8526618480682373
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.7,1,PASS,1.6083173751831055
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Qwen2.5-Coder-32B,0.7,2,FAIL,1.698491096496582
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.0,0,FAIL,3.2784359455108643
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.7,0,FAIL,4.752715826034546
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.7,1,FAIL,1.5689871311187744
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Haiku 4.5,0.7,2,PASS,1.6517949104309082
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.0,0,PASS,2.374392032623291
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.7,0,PASS,2.6945748329162598
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.7,1,PASS,2.2861521244049072
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Opus 4.7,0.7,2,PASS,3.3888328075408936
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.0,0,PASS,2.1873929500579834
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.7,0,PASS,2.141249895095825
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.7,1,PASS,2.49003005027771
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,anthropic,Claude Sonnet 4.6,0.7,2,PASS,2.2573440074920654
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.0,0,ERR,42.72657918930054
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.7,0,ERR,42.646132946014404
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.7,1,ERR,42.69743609428406
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash-Lite,0.7,2,ERR,42.647403955459595
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.0,0,ERR,43.004169940948486
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.7,0,ERR,42.99065113067627
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.7,1,ERR,42.959635972976685
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,gemini,Gemini 2.5 Flash,0.7,2,ERR,42.93446898460388
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.0,0,PASS,1.0657589435577393
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.7,0,PASS,1.175379753112793
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.7,1,PASS,1.1685090065002441
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.4 Mini,0.7,2,PASS,0.989995002746582
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.0,0,PASS,5.7834858894348145
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.7,0,PASS,5.267955780029297
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.7,1,PASS,4.251791000366211
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,openai,GPT-5.5,0.7,2,PASS,9.822760105133057
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.0,0,FAIL,0.48409509658813477
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.7,0,FAIL,0.5888898372650146
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.7,1,FAIL,0.5707840919494629
+pilot_012_bell_phi_minus,quantum,3,two_qubit_entanglement_alternate,hf,Llama-3.3-70B,0.7,2,FAIL,0.5372998714447021

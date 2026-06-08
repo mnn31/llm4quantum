@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_002_biased_super",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "display_name": "Qwen2.5-Coder-32B",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 2.9170589447021484,
+  "response": "```python\nimport numpy as np\n\ndef prepare_biased_vector(probs: list[float]) -> np.ndarray:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return a 1-D numpy array `state` of length 2^n such that\n\n        state[k] = product_{i=0}^{n-1} f(b_i, probs[i])\n\n    where k = sum_{i=0}^{n-1} b_i * 2^i (so bit i is the i-th least-significant bit of k), and f(0, p) = sqrt(1 - p), f(1, p) = sqrt(p). In other words, state[k] is the amplitude of the basis state whose i-th bit (LSB-indexed) is determined by probs[i].\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A numpy array of shape (2**len(probs),).\n    \"\"\"\n    n = len(probs)\n    state = np.ones(2**n)\n    \n    for i, p in enumerate(probs):\n        # Create the pattern for this qubit\n        # For each group of 2^i elements, we alternate between sqrt(1-p) and sqrt(p)\n        pattern = np.ones(2**n)\n        for j in range(0, 2**n, 2**(i+1)):\n            pattern[j:j+2**i] = np.sqrt(1 - p)\n            pattern[j+2**i:j+2**(i+1)] = np.sqrt(p)\n        \n        state *= pattern\n    \n    return state\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_biased_vector(probs: list[float]) -> np.ndarray:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return a 1-D numpy array `state` of length 2^n such that\n\n        state[k] = product_{i=0}^{n-1} f(b_i, probs[i])\n\n    where k = sum_{i=0}^{n-1} b_i * 2^i (so bit i is the i-th least-significant bit of k), and f(0, p) = sqrt(1 - p), f(1, p) = sqrt(p). In other words, state[k] is the amplitude of the basis state whose i-th bit (LSB-indexed) is determined by probs[i].\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A numpy array of shape (2**len(probs),).\n    \"\"\"\n    n = len(probs)\n    state = np.ones(2**n)\n    \n    for i, p in enumerate(probs):\n        # Create the pattern for this qubit\n        # For each group of 2^i elements, we alternate between sqrt(1-p) and sqrt(p)\n        pattern = np.ones(2**n)\n        for j in range(0, 2**n, 2**(i+1)):\n            pattern[j:j+2**i] = np.sqrt(1 - p)\n            pattern[j+2**i:j+2**(i+1)] = np.sqrt(p)\n        \n        state *= pattern\n    \n    return state\n",
+  "error": null
+}

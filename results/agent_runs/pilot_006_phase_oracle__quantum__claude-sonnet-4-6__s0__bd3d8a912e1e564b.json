@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "quantum",
+  "model": "Claude Sonnet 4.6",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # To flip the phase of |111>, we can use the following approach:\n    # Apply H to qubit 2, then CCX (Toffoli) with controls on qubits 0 and 1, target qubit 2,\n    # then H to qubit 2 again.\n    # \n    # H * X * H = Z, so CCX sandwiched by H on target becomes a controlled-controlled-Z (CCZ),\n    # which flips the phase of |111>.\n    \n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    \n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_111() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |111> basis state and leaves all other basis states unchanged. Concretely, the unitary should equal:\n\n        diag(1, 1, 1, 1, 1, 1, 1, -1)\n\n    in Qiskit's standard qubit ordering (qubit 0 is LSB; |111> is index 7 in the statevector). Use primitive gates only (single-qubit gates and at most 3-qubit controlled gates such as CCX); do not use library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # To flip the phase of |111>, we can use the following approach:\n    # Apply H to qubit 2, then CCX (Toffoli) with controls on qubits 0 and 1, target qubit 2,\n    # then H to qubit 2 again.\n    # \n    # H * X * H = Z, so CCX sandwiched by H on target becomes a controlled-controlled-Z (CCZ),\n    # which flips the phase of |111>.\n    \n    qc.h(2)\n    qc.ccx(0, 1, 2)\n    qc.h(2)\n    \n    return qc\n```"
+    }
+  ]
+}

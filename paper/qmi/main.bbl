@@ -1,0 +1,259 @@
+%% BioMed_Central_Bib_Style_v1.01
+
+\begin{thebibliography}{14}
+% BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
+\ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
+\ifx \binits  \undefined \def \binits#1{#1}\fi
+\ifx \bauthor  \undefined \def \bauthor#1{#1}\fi
+\ifx \batitle  \undefined \def \batitle#1{#1}\fi
+\ifx \bjtitle  \undefined \def \bjtitle#1{#1}\fi
+\ifx \bvolume  \undefined \def \bvolume#1{\textbf{#1}}\fi
+\ifx \byear  \undefined \def \byear#1{#1}\fi
+\ifx \bissue  \undefined \def \bissue#1{#1}\fi
+\ifx \bfpage  \undefined \def \bfpage#1{#1}\fi
+\ifx \blpage  \undefined \def \blpage #1{#1}\fi
+\ifx \burl  \undefined \def \burl#1{\textsf{#1}}\fi
+\ifx \doiurl  \undefined \def \doiurl#1{\url{https://doi.org/#1}}\fi
+\ifx \betal  \undefined \def \betal{\textit{et al.}}\fi
+\ifx \binstitute  \undefined \def \binstitute#1{#1}\fi
+\ifx \binstitutionaled  \undefined \def \binstitutionaled#1{#1}\fi
+\ifx \bctitle  \undefined \def \bctitle#1{#1}\fi
+\ifx \beditor  \undefined \def \beditor#1{#1}\fi
+\ifx \bpublisher  \undefined \def \bpublisher#1{#1}\fi
+\ifx \bbtitle  \undefined \def \bbtitle#1{#1}\fi
+\ifx \bedition  \undefined \def \bedition#1{#1}\fi
+\ifx \bseriesno  \undefined \def \bseriesno#1{#1}\fi
+\ifx \blocation  \undefined \def \blocation#1{#1}\fi
+\ifx \bsertitle  \undefined \def \bsertitle#1{#1}\fi
+\ifx \bsnm \undefined \def \bsnm#1{#1}\fi
+\ifx \bsuffix \undefined \def \bsuffix#1{#1}\fi
+\ifx \bparticle \undefined \def \bparticle#1{#1}\fi
+\ifx \barticle \undefined \def \barticle#1{#1}\fi
+\bibcommenthead
+\ifx \bconfdate \undefined \def \bconfdate #1{#1}\fi
+\ifx \botherref \undefined \def \botherref #1{#1}\fi
+\ifx \url \undefined \def \url#1{\textsf{#1}}\fi
+\ifx \bchapter \undefined \def \bchapter#1{#1}\fi
+\ifx \bbook \undefined \def \bbook#1{#1}\fi
+\ifx \bcomment \undefined \def \bcomment#1{#1}\fi
+\ifx \oauthor \undefined \def \oauthor#1{#1}\fi
+\ifx \citeauthoryear \undefined \def \citeauthoryear#1{#1}\fi
+\ifx \endbibitem  \undefined \def \endbibitem {}\fi
+\ifx \bconflocation  \undefined \def \bconflocation#1{#1}\fi
+\ifx \arxivurl  \undefined \def \arxivurl#1{\textsf{#1}}\fi
+\csname PreBibitemsHook\endcsname
+
+%%% 1
+\bibitem[\protect\citeauthoryear{Vishwakarma
+  et~al.}{2024}]{qiskit_humaneval_2024}
+\begin{botherref}
+\oauthor{\bsnm{Vishwakarma}, \binits{S.}},
+\oauthor{\bsnm{Harkins}, \binits{F.}},
+\oauthor{\bsnm{Golecha}, \binits{S.}},
+\oauthor{\bsnm{Bajpe}, \binits{V.S.}},
+\oauthor{\bsnm{Dupuis}, \binits{N.}},
+\oauthor{\bsnm{Buratti}, \binits{L.}},
+\oauthor{\bsnm{Kremer}, \binits{D.}},
+\oauthor{\bsnm{Faro}, \binits{I.}},
+\oauthor{\bsnm{Puri}, \binits{R.}},
+\oauthor{\bsnm{Cruz-Benito}, \binits{J.}}:
+Qiskit {HumanEval}: An evaluation benchmark for quantum code generative models.
+arXiv preprint arXiv:2406.14712
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 2
+\bibitem[\protect\citeauthoryear{Guo et~al.}{2025}]{quanbench_2025}
+\begin{botherref}
+\oauthor{\bsnm{Guo}, \binits{X.}},
+\oauthor{\bsnm{Wang}, \binits{M.}},
+\oauthor{\bsnm{Zhao}, \binits{J.}}:
+{QuanBench}: Benchmarking quantum code generation with large language models.
+arXiv preprint arXiv:2510.16779
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 3
+\bibitem[\protect\citeauthoryear{Slim et~al.}{2026}]{quanbench_plus_2026}
+\begin{botherref}
+\oauthor{\bsnm{Slim}, \binits{A.}},
+\oauthor{\bsnm{Hamieh}, \binits{H.}},
+\oauthor{\bsnm{Kotaich}, \binits{J.}},
+\oauthor{\bsnm{Ghosn}, \binits{Y.}},
+\oauthor{\bsnm{Chehimi}, \binits{M.}},
+\oauthor{\bsnm{Mohanna}, \binits{A.}},
+\oauthor{\bsnm{Hammoud}, \binits{H.A.A.K.}},
+\oauthor{\bsnm{Ghanem}, \binits{B.}}:
+{QuanBench+}: A unified multi-framework benchmark for {LLM}-based quantum code
+  generation.
+arXiv preprint arXiv:2604.08570
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Yang et~al.}{2024}]{qcircuitbench_2024}
+\begin{botherref}
+\oauthor{\bsnm{Yang}, \binits{R.}},
+\oauthor{\bsnm{Wang}, \binits{Z.}},
+\oauthor{\bsnm{Gu}, \binits{Y.}},
+\oauthor{\bsnm{Chen}, \binits{T.}},
+\oauthor{\bsnm{Liang}, \binits{Y.}},
+\oauthor{\bsnm{Li}, \binits{T.}}:
+{QCircuitBench}: A large-scale dataset for benchmarking quantum algorithm
+  design.
+arXiv preprint arXiv:2410.07961
+(2024)
+\end{botherref}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{Kheiri et~al.}{2025}]{qspark_2025}
+\begin{botherref}
+\oauthor{\bsnm{Kheiri}, \binits{K.}},
+\oauthor{\bsnm{Aamir}, \binits{A.}},
+\oauthor{\bsnm{Miranskyy}, \binits{A.}},
+\oauthor{\bsnm{Ding}, \binits{C.}}:
+{QSpark}: Towards reliable {Qiskit} code generation.
+arXiv preprint arXiv:2507.12642
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{Yu et~al.}{2025}]{quasar_2025}
+\begin{botherref}
+\oauthor{\bsnm{Yu}, \binits{C.}},
+\oauthor{\bsnm{Uotila}, \binits{V.}},
+\oauthor{\bsnm{Deng}, \binits{S.}},
+\oauthor{\bsnm{Wu}, \binits{Q.}},
+\oauthor{\bsnm{Shi}, \binits{T.}},
+\oauthor{\bsnm{Jiang}, \binits{S.}},
+\oauthor{\bsnm{You}, \binits{L.}},
+\oauthor{\bsnm{Zhao}, \binits{B.}}:
+{QUASAR}: Quantum assembly code generation using tool-augmented {LLMs} via
+  agentic {RL}.
+arXiv preprint arXiv:2510.00967
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Jern et~al.}{2025}]{agent_q_2025}
+\begin{botherref}
+\oauthor{\bsnm{Jern}, \binits{L.}},
+\oauthor{\bsnm{Uotila}, \binits{V.}},
+\oauthor{\bsnm{Yu}, \binits{C.}},
+\oauthor{\bsnm{Zhao}, \binits{B.}}:
+{Agent-Q}: Fine-tuning large language models for quantum circuit generation and
+  optimization.
+arXiv preprint arXiv:2504.11109
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Perera et~al.}{2026}]{llm4pqc_2026}
+\begin{botherref}
+\oauthor{\bsnm{Perera}, \binits{B.}},
+\oauthor{\bsnm{Wang}, \binits{Z.}},
+\oauthor{\bsnm{Xiao}, \binits{W.}},
+\oauthor{\bsnm{Nabeel}, \binits{M.}},
+\oauthor{\bsnm{Sinanoglu}, \binits{O.}},
+\oauthor{\bsnm{Knechtel}, \binits{J.}},
+\oauthor{\bsnm{Karri}, \binits{R.}}:
+{LLM4PQC}: Accurate and efficient synthesis of {PQC} cores by feedback-driven
+  {LLMs}.
+arXiv preprint arXiv:2602.09919
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{Macarone-Palmieri and
+  Lo~Franco}{2026}]{ttl_circuit_synthesis_2026}
+\begin{botherref}
+\oauthor{\bsnm{Macarone-Palmieri}, \binits{A.}},
+\oauthor{\bsnm{Lo~Franco}, \binits{R.}}:
+Quantum circuit generation via test-time learning with large language models.
+arXiv preprint arXiv:2602.03466
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 10
+\bibitem[\protect\citeauthoryear{Merilehto}{2026}]{genai_quantum_review_2026}
+\begin{botherref}
+\oauthor{\bsnm{Merilehto}, \binits{J.}}:
+Generative {AI} for quantum circuits and quantum code: A technical review and
+  taxonomy.
+arXiv preprint arXiv:2603.16216
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 11
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2021}]{humaneval_original_2021}
+\begin{botherref}
+\oauthor{\bsnm{Chen}, \binits{M.}},
+\oauthor{\bsnm{Tworek}, \binits{J.}},
+\oauthor{\bsnm{Jun}, \binits{H.}},
+\oauthor{\bsnm{Yuan}, \binits{Q.}},
+\oauthor{\bsnm{Oliveira~Pinto}, \binits{H.P.}},
+\oauthor{\bsnm{Kaplan}, \binits{J.}},
+\oauthor{\bsnm{Edwards}, \binits{H.}},
+\oauthor{\bsnm{Burda}, \binits{Y.}},
+\oauthor{\bsnm{Joseph}, \binits{N.}},
+\oauthor{\bsnm{Brockman}, \binits{G.}}, et al.:
+Evaluating large language models trained on code.
+arXiv preprint arXiv:2107.03374
+(2021)
+\end{botherref}
+\endbibitem
+
+%%% 12
+\bibitem[\protect\citeauthoryear{Sharifloo
+  et~al.}{2025}]{where_llms_struggle_2025}
+\begin{botherref}
+\oauthor{\bsnm{Sharifloo}, \binits{A.M.}},
+\oauthor{\bsnm{Heydari}, \binits{M.}},
+\oauthor{\bsnm{Kazerooni}, \binits{P.}},
+\oauthor{\bsnm{Maninger}, \binits{D.}},
+\oauthor{\bsnm{Mezini}, \binits{M.}}:
+Where do {LLMs} still struggle? an in-depth analysis of code generation
+  benchmarks.
+arXiv preprint arXiv:2511.04355
+(2025)
+\end{botherref}
+\endbibitem
+
+%%% 13
+\bibitem[\protect\citeauthoryear{Shen
+  et~al.}{2026}]{failure_aware_llm_code_2026}
+\begin{botherref}
+\oauthor{\bsnm{Shen}, \binits{J.}},
+\oauthor{\bsnm{Peng}, \binits{Z.}},
+\oauthor{\bsnm{Owen}, \binits{L.}}:
+Failure-aware enhancements for large language model ({LLM}) code generation: An
+  empirical study on decision framework.
+arXiv preprint arXiv:2602.02896
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 14
+\bibitem[\protect\citeauthoryear{Zi et~al.}{2025}]{prompt_specificity_2025}
+\begin{botherref}
+\oauthor{\bsnm{Zi}, \binits{Y.}},
+\oauthor{\bsnm{Menon}, \binits{H.}},
+\oauthor{\bsnm{Guha}, \binits{A.}}:
+More than a score: Probing the impact of prompt specificity on {LLM} code
+  generation.
+arXiv preprint arXiv:2508.03678
+(2025)
+\end{botherref}
+\endbibitem
+
+\end{thebibliography}

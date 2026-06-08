@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_009_phase_flip_010",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-sonnet-4-6",
+  "display_name": "Claude Sonnet 4.6",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 1.6918919086456299,
+  "response": "```python\nimport numpy as np\n\ndef phase_flip_010_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except entry (2, 2) is -1.\n    \"\"\"\n    matrix = np.eye(8)\n    matrix[2, 2] = -1\n    return matrix\n```",
+  "extracted_code": "import numpy as np\n\ndef phase_flip_010_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except entry (2, 2) is -1.\n    \"\"\"\n    matrix = np.eye(8)\n    matrix[2, 2] = -1\n    return matrix\n",
+  "error": null
+}

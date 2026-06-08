@@ -1,0 +1,30 @@
+{
+  "id": "pilot_001_uniform_super",
+  "tier": 1,
+  "category": "uniform_state_application",
+  "quantum": {
+    "prompt": "from qiskit import QuantumCircuit\n\ndef prepare_uniform(n: int) -> QuantumCircuit:\n    \"\"\"Return an n-qubit QuantumCircuit which, starting from |0>^{\\u2297 n}, prepares the uniform superposition state (1/sqrt(2^n)) * sum_{x=0}^{2^n - 1} |x>.\n\n    Args:\n        n: number of qubits, n >= 1.\n\n    Returns:\n        A QuantumCircuit on n qubits whose statevector when applied to |0>^n is the uniform superposition.\n    \"\"\"\n",
+    "entry_point": "prepare_uniform",
+    "canonical_solution": "    qc = QuantumCircuit(n)\n    for i in range(n):\n        qc.h(i)\n    return qc\n",
+    "test": "from qiskit.quantum_info import Statevector\nimport numpy as np\n\ndef check(candidate):\n    for n in [1, 2, 3, 4]:\n        circuit = candidate(n)\n        sv = Statevector.from_instruction(circuit)\n        expected = np.full(2**n, 1.0 / np.sqrt(2**n), dtype=complex)\n        assert sv.equiv(Statevector(expected)), f'n={n}: produced state is not equivalent to uniform superposition'\n"
+  },
+  "classical": {
+    "prompt": "import numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n",
+    "entry_point": "prepare_uniform_vector",
+    "canonical_solution": "    return np.full(2**n, 1.0 / np.sqrt(2**n))\n",
+    "test": "import numpy as np\n\ndef check(candidate):\n    for n in [1, 2, 3, 4]:\n        v = candidate(n)\n        assert isinstance(v, np.ndarray), f'n={n}: not a numpy array'\n        assert v.shape == (2**n,), f'n={n}: expected shape ({2**n},), got {v.shape}'\n        np.testing.assert_allclose(v, np.full(2**n, 1.0 / np.sqrt(2**n)), atol=1e-9)\n"
+  },
+  "pairing_justification": "Mathematically the two halves produce the same length-2^n vector (1/sqrt(2^n), ..., 1/sqrt(2^n)). Skills shared by both: function signature with type hints, working with a structure of size 2^n, normalization arithmetic involving sqrt(2^n), library API recall. The classical half asks for the vector explicitly; the quantum half requires invoking the quantum-physics fact that applying a Hadamard to each qubit produces the uniform superposition. That fact (and the gate-based programming paradigm) is the only quantum-specific knowledge the model needs.",
+  "expected_quantum_specific_failures": [
+    "single-H confusion (applies qc.h(0) once and stops, not realizing H must be applied to every qubit)",
+    "wrong gate (uses qc.x(i), qc.s(i), or another gate instead of qc.h(i))",
+    "state-vector escape (uses Statevector(...) or initialize() to set the state directly instead of using gates)",
+    "wrong target (e.g., qc.h(qc) or qc.h() instead of qc.h(i) — qubit-indexing convention failure)"
+  ],
+  "expected_generic_failures": [
+    "wrong loop range / off-by-one",
+    "wrong return type (returns the statevector or a string instead of QuantumCircuit / ndarray)",
+    "missing function signature or return statement"
+  ],
+  "source_inspiration": "Original — designed as Tier-1 pilot for LLM4Quantum paired-prompt benchmark."
+}

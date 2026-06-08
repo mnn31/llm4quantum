@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_002_biased_super",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "display_name": "Llama-3.3-70B",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 0.8012630939483643,
+  "response": "```python\nimport numpy as np\n\ndef prepare_biased_vector(probs: list[float]) -> np.ndarray:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return a 1-D numpy array `state` of length 2^n such that\n\n        state[k] = product_{i=0}^{n-1} f(b_i, probs[i])\n\n    where k = sum_{i=0}^{n-1} b_i * 2^i (so bit i is the i-th least-significant bit of k), and f(0, p) = sqrt(1 - p), f(1, p) = sqrt(p). In other words, state[k] is the amplitude of the basis state whose i-th bit (LSB-indexed) is determined by probs[i].\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A numpy array of shape (2**len(probs),).\n    \"\"\"\n    n = len(probs)\n    state = np.zeros(2**n)\n    \n    for k in range(2**n):\n        bit_string = [(k >> i) & 1 for i in range(n)]\n        state[k] = np.prod([np.sqrt(1 - probs[i]) if bit_string[i] == 0 else np.sqrt(probs[i]) for i in range(n)])\n    \n    return state\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_biased_vector(probs: list[float]) -> np.ndarray:\n    \"\"\"Given probs = [p_0, p_1, ..., p_{n-1}] with each p_i in [0, 1], return a 1-D numpy array `state` of length 2^n such that\n\n        state[k] = product_{i=0}^{n-1} f(b_i, probs[i])\n\n    where k = sum_{i=0}^{n-1} b_i * 2^i (so bit i is the i-th least-significant bit of k), and f(0, p) = sqrt(1 - p), f(1, p) = sqrt(p). In other words, state[k] is the amplitude of the basis state whose i-th bit (LSB-indexed) is determined by probs[i].\n\n    Args:\n        probs: a list of floats in [0, 1].\n\n    Returns:\n        A numpy array of shape (2**len(probs),).\n    \"\"\"\n    n = len(probs)\n    state = np.zeros(2**n)\n    \n    for k in range(2**n):\n        bit_string = [(k >> i) & 1 for i in range(n)]\n        state[k] = np.prod([np.sqrt(1 - probs[i]) if bit_string[i] == 0 else np.sqrt(probs[i]) for i in range(n)])\n    \n    return state\n",
+  "error": null
+}

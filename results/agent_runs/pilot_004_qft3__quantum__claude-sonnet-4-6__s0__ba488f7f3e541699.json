@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_004_qft3",
+  "half": "quantum",
+  "model": "Claude Sonnet 4.6",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # QFT on 3 qubits\n    # In Qiskit, qubit 0 is LSB of statevector index\n    # The standard QFT circuit (before bit reversal) works on qubits from MSB to LSB\n    # With Qiskit ordering, qubit 2 is MSB, qubit 0 is LSB\n    \n    # Apply QFT starting from MSB (qubit 2) to LSB (qubit 0)\n    # Then swap to get the correct bit ordering\n    \n    # Qubit 2 (MSB)\n    qc.h(2)\n    qc.cp(np.pi / 2, 1, 2)   # R2\n    qc.cp(np.pi / 4, 0, 2)   # R3\n    \n    # Qubit 1\n    qc.h(1)\n    qc.cp(np.pi / 2, 0, 1)   # R2\n    \n    # Qubit 0 (LSB)\n    qc.h(0)\n    \n    # Bit reversal: swap qubit 0 and qubit 2\n    qc.swap(0, 2)\n    \n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\nimport numpy as np\n\ndef qft3() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit that implements the Quantum Fourier Transform (QFT) on 3 qubits.\n\n    The QFT acts on each computational-basis state |x> (with x in 0, 1, ..., 7) as\n\n        |x> -> (1 / sqrt(N)) * sum_{y=0}^{N-1} exp(+2 * pi * i * x * y / N) * |y>,\n\n    where N = 2^n = 8 with n = 3 qubits. Use Qiskit's standard qubit ordering (qubit 0 is the LSB of the statevector index) and include any qubit swaps necessary so that the circuit's overall unitary equals the QFT matrix above (entry-by-entry, up to a global phase). Implement using primitive gates only (H, controlled-phase, SWAP) \u2014 do not use qiskit.circuit.library.QFT or any related shortcut.\n    \"\"\"\n    qc = QuantumCircuit(3)\n    \n    # QFT on 3 qubits\n    # In Qiskit, qubit 0 is LSB of statevector index\n    # The standard QFT circuit (before bit reversal) works on qubits from MSB to LSB\n    # With Qiskit ordering, qubit 2 is MSB, qubit 0 is LSB\n    \n    # Apply QFT starting from MSB (qubit 2) to LSB (qubit 0)\n    # Then swap to get the correct bit ordering\n    \n    # Qubit 2 (MSB)\n    qc.h(2)\n    qc.cp(np.pi / 2, 1, 2)   # R2\n    qc.cp(np.pi / 4, 0, 2)   # R3\n    \n    # Qubit 1\n    qc.h(1)\n    qc.cp(np.pi / 2, 0, 1)   # R2\n    \n    # Qubit 0 (LSB)\n    qc.h(0)\n    \n    # Bit reversal: swap qubit 0 and qubit 2\n    qc.swap(0, 2)\n    \n    return qc\n```"
+    }
+  ]
+}

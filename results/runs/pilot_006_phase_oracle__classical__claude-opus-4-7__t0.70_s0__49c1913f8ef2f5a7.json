@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_006_phase_oracle",
+  "half": "classical",
+  "provider": "anthropic",
+  "model_id": "claude-opus-4-7",
+  "display_name": "Claude Opus 4.7",
+  "temperature": 0.7,
+  "seed": 0,
+  "elapsed_seconds": 2.1295390129089355,
+  "response": "```python\nimport numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n    matrix = np.eye(8)\n    matrix[7, 7] = -1\n    return matrix\n```",
+  "extracted_code": "import numpy as np\n\ndef phase_flip_111_matrix() -> np.ndarray:\n    \"\"\"Return an 8x8 numpy array equal to the identity matrix, except that entry (7, 7) is -1 instead of +1.\n\n    Returns:\n        An 8x8 numpy array equal to diag(1, 1, 1, 1, 1, 1, 1, -1).\n    \"\"\"\n    matrix = np.eye(8)\n    matrix[7, 7] = -1\n    return matrix\n",
+  "error": null
+}

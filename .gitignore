@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+results/runs/*.jsonl
+results/runs/*.cache
+.env
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+paper/main.pdf
+paper/build/
+.ipynb_checkpoints/
+
+# arXiv submission build (regenerate with python paper/make_arxiv.py)
+paper/arxiv/
+paper/arxiv.tar.gz

@@ -1,0 +1,19 @@
+{
+  "prompt_id": "pilot_011_grover2_mark10",
+  "half": "quantum",
+  "model": "Claude Sonnet 4.6",
+  "seed": 0,
+  "max_rounds": 3,
+  "final_pass": true,
+  "first_pass_round": 0,
+  "rounds": [
+    {
+      "idx": 0,
+      "code": "from qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only \u2014 no Grover library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    \n    # Step 1: Prepare uniform superposition\n    qc.h(0)\n    qc.h(1)\n    \n    # Step 2: Oracle for |10> \n    # In Qiskit's LSB convention, |10> means qubit 0 = 0, qubit 1 = 1\n    # We need to flip the phase of the state where qubit 0 is |0> and qubit 1 is |1>\n    # To do CZ on |01> (after flipping qubit 0): flip qubit 0, apply CZ, flip qubit 0\n    qc.x(0)\n    qc.cz(0, 1)\n    qc.x(0)\n    \n    # Step 3: Diffusion operator\n    # H on all qubits\n    qc.h(0)\n    qc.h(1)\n    # X on all qubits\n    qc.x(0)\n    qc.x(1)\n    # CZ\n    qc.cz(0, 1)\n    # X on all qubits\n    qc.x(0)\n    qc.x(1)\n    # H on all qubits\n    qc.h(0)\n    qc.h(1)\n    \n    return qc\n",
+      "passed": true,
+      "error_class": "ok",
+      "error_message": "",
+      "raw_response": "```python\nfrom qiskit import QuantumCircuit\n\ndef grover2_mark10() -> QuantumCircuit:\n    \"\"\"Return a 2-qubit QuantumCircuit implementing 1 iteration of Grover's algorithm searching for the marked state |10> on a 2-qubit search space.\n\n    Note: the marked state is |10>, which in Qiskit's LSB convention corresponds to statevector index 2 (qubit 0 = 0, qubit 1 = 1).\n\n    The circuit should:\n      1. Prepare uniform superposition (Hadamard on each qubit).\n      2. Apply an oracle that flips the phase of |10> only.\n      3. Apply the diffusion operator (H, X, CZ, X, H on each qubit).\n\n    Applied to |00>, this should produce |10> (statevector index 2) up to a global phase. Use primitive gates only \u2014 no Grover library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(2)\n    \n    # Step 1: Prepare uniform superposition\n    qc.h(0)\n    qc.h(1)\n    \n    # Step 2: Oracle for |10> \n    # In Qiskit's LSB convention, |10> means qubit 0 = 0, qubit 1 = 1\n    # We need to flip the phase of the state where qubit 0 is |0> and qubit 1 is |1>\n    # To do CZ on |01> (after flipping qubit 0): flip qubit 0, apply CZ, flip qubit 0\n    qc.x(0)\n    qc.cz(0, 1)\n    qc.x(0)\n    \n    # Step 3: Diffusion operator\n    # H on all qubits\n    qc.h(0)\n    qc.h(1)\n    # X on all qubits\n    qc.x(0)\n    qc.x(1)\n    # CZ\n    qc.cz(0, 1)\n    # X on all qubits\n    qc.x(0)\n    qc.x(1)\n    # H on all qubits\n    qc.h(0)\n    qc.h(1)\n    \n    return qc\n```"
+    }
+  ]
+}

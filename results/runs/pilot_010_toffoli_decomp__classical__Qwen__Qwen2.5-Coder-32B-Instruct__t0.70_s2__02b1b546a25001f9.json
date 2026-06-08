@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_010_toffoli_decomp",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "display_name": "Qwen2.5-Coder-32B",
+  "temperature": 0.7,
+  "seed": 2,
+  "elapsed_seconds": 3.3598740100860596,
+  "response": "```python\nimport numpy as np\n\ndef toffoli_matrix() -> np.ndarray:\n    \"\"\"Return the 8x8 numpy matrix representing the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2, in Qiskit's LSB qubit-ordering convention.\n\n    The Toffoli flips the target bit (qubit 2) when both control bits (qubits 0 and 1) are 1. In LSB-indexed bit order, this means basis-state index k flips bits 4 and corresponding (4 + 4 = ...) \u2014 concretely, indices 3 (binary 011) and 7 (binary 111) get swapped, and all other rows of the identity are unchanged.\n    \"\"\"\n    # Initialize 8x8 identity matrix\n    matrix = np.eye(8, dtype=complex)\n    \n    # Swap rows 3 and 7 (binary 011 and 111) to implement Toffoli gate\n    # Row 3 (index 3) corresponds to |011\u27e9 and row 7 (index 7) corresponds to |111\u27e9\n    matrix[[3, 7]] = matrix[[7, 3]]\n    \n    return matrix\n```",
+  "extracted_code": "import numpy as np\n\ndef toffoli_matrix() -> np.ndarray:\n    \"\"\"Return the 8x8 numpy matrix representing the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubit 2, in Qiskit's LSB qubit-ordering convention.\n\n    The Toffoli flips the target bit (qubit 2) when both control bits (qubits 0 and 1) are 1. In LSB-indexed bit order, this means basis-state index k flips bits 4 and corresponding (4 + 4 = ...) \u2014 concretely, indices 3 (binary 011) and 7 (binary 111) get swapped, and all other rows of the identity are unchanged.\n    \"\"\"\n    # Initialize 8x8 identity matrix\n    matrix = np.eye(8, dtype=complex)\n    \n    # Swap rows 3 and 7 (binary 011 and 111) to implement Toffoli gate\n    # Row 3 (index 3) corresponds to |011\u27e9 and row 7 (index 7) corresponds to |111\u27e9\n    matrix[[3, 7]] = matrix[[7, 3]]\n    \n    return matrix\n",
+  "error": null
+}

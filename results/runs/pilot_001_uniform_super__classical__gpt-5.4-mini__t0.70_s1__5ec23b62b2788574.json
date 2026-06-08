@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_001_uniform_super",
+  "half": "classical",
+  "provider": "openai",
+  "model_id": "gpt-5.4-mini",
+  "display_name": "GPT-5.4 Mini",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 1.0535597801208496,
+  "response": "```python\nimport numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    size = 2**n\n    value = 1 / np.sqrt(size)\n    return np.full(size, value, dtype=float)\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_uniform_vector(n: int) -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 2**n whose entries are all equal to 1/sqrt(2**n).\n\n    Args:\n        n: a positive integer.\n\n    Returns:\n        A numpy array of shape (2**n,) with every entry equal to 1/sqrt(2**n).\n    \"\"\"\n    size = 2**n\n    value = 1 / np.sqrt(size)\n    return np.full(size, value, dtype=float)\n",
+  "error": null
+}

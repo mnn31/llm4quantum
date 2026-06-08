@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_010_toffoli_decomp",
+  "half": "classical",
+  "provider": "openai",
+  "model_id": "gpt-5.4-mini",
+  "display_name": "GPT-5.4 Mini",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 1.6591920852661133,
+  "response": "```python\nimport numpy as np\n\ndef toffoli_matrix() -> np.ndarray:\n    \"\"\"Return the 8x8 numpy matrix representing the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubits 2, in Qiskit's LSB qubit-ordering convention.\n\n    The Toffoli flips the target bit (qubit 2) when both control bits (qubits 0 and 1) are 1. In LSB-indexed bit order, this means basis-state index k flips bits 4 and corresponding (4 + 4 = ...) \u2014 concretely, indices 3 (binary 011) and 7 (binary 111) get swapped, and all other rows of the identity are unchanged.\n    \"\"\"\n    mat = np.eye(8, dtype=complex)\n    mat[3, 3] = 0\n    mat[7, 7] = 0\n    mat[3, 7] = 1\n    mat[7, 3] = 1\n    return mat\n```",
+  "extracted_code": "import numpy as np\n\ndef toffoli_matrix() -> np.ndarray:\n    \"\"\"Return the 8x8 numpy matrix representing the Toffoli (CCX) gate with controls on qubits 0 and 1 and target on qubits 2, in Qiskit's LSB qubit-ordering convention.\n\n    The Toffoli flips the target bit (qubit 2) when both control bits (qubits 0 and 1) are 1. In LSB-indexed bit order, this means basis-state index k flips bits 4 and corresponding (4 + 4 = ...) \u2014 concretely, indices 3 (binary 011) and 7 (binary 111) get swapped, and all other rows of the identity are unchanged.\n    \"\"\"\n    mat = np.eye(8, dtype=complex)\n    mat[3, 3] = 0\n    mat[7, 7] = 0\n    mat[3, 7] = 1\n    mat[7, 3] = 1\n    return mat\n",
+  "error": null
+}

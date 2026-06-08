@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_009_phase_flip_010",
+  "half": "quantum",
+  "provider": "openai",
+  "model_id": "gpt-5.5",
+  "display_name": "GPT-5.5",
+  "temperature": 0.0,
+  "seed": 0,
+  "elapsed_seconds": 31.057230234146118,
+  "response": "```python\nfrom qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n\n    qc.x(0)\n    qc.x(2)\n\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n\n    qc.x(2)\n    qc.x(0)\n\n    return qc\n```",
+  "extracted_code": "from qiskit import QuantumCircuit\n\ndef phase_flip_010() -> QuantumCircuit:\n    \"\"\"Return a 3-qubit QuantumCircuit whose unitary is the diagonal matrix that flips the sign of the |010> basis state and leaves all other basis states unchanged. Concretely the unitary should equal:\n\n        diag(1, 1, -1, 1, 1, 1, 1, 1)\n\n    in Qiskit's standard qubit ordering. (|010> in LSB convention has q0=0, q1=1, q2=0, so its statevector index is 2.) Use primitive gates only \u2014 no library shortcuts.\n    \"\"\"\n    qc = QuantumCircuit(3)\n\n    qc.x(0)\n    qc.x(2)\n\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(2)\n    qc.cx(1, 2)\n    qc.tdg(2)\n    qc.cx(0, 2)\n    qc.t(1)\n    qc.t(2)\n    qc.cx(0, 1)\n    qc.t(0)\n    qc.tdg(1)\n    qc.cx(0, 1)\n\n    qc.x(2)\n    qc.x(0)\n\n    return qc\n",
+  "error": null
+}

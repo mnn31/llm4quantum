@@ -1,0 +1,13 @@
+{
+  "prompt_id": "pilot_012_bell_phi_minus",
+  "half": "classical",
+  "provider": "hf",
+  "model_id": "Qwen/Qwen2.5-Coder-32B-Instruct",
+  "display_name": "Qwen2.5-Coder-32B",
+  "temperature": 0.7,
+  "seed": 1,
+  "elapsed_seconds": 1.44510817527771,
+  "response": "```python\nimport numpy as np\n\ndef prepare_phi_minus_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, -1]. This is the amplitude vector of the Bell |Phi-> state in LSB-indexed convention.\n    \"\"\"\n    return (1 / np.sqrt(2)) * np.array([1, 0, 0, -1])\n```",
+  "extracted_code": "import numpy as np\n\ndef prepare_phi_minus_vector() -> np.ndarray:\n    \"\"\"Return a 1-D numpy array of length 4 equal to (1 / sqrt(2)) * [1, 0, 0, -1]. This is the amplitude vector of the Bell |Phi-> state in LSB-indexed convention.\n    \"\"\"\n    return (1 / np.sqrt(2)) * np.array([1, 0, 0, -1])\n",
+  "error": null
+}
