@@ -120,7 +120,7 @@ tissue, or animals.
 The paired-prompt dataset, all cached model responses, and the per-cell taxonomy
 codings that support the findings of this study are openly available in the
 \textsc{llm4quantum} repository at \url{https://github.com/mnn31/llm4quantum},
-and will be archived with a permanent DOI at Zenodo upon acceptance.
+and archived at Zenodo (DOI: \url{https://doi.org/10.5281/zenodo.20600905}).
 
 \paragraph{Code availability.}
 The complete evaluation, statistics, modeling, ablation, and analysis pipeline,
