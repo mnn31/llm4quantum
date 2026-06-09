@@ -467,6 +467,10 @@ pre-registered, because the cells are clustered and non-independent.
 
 \subsection{Headline pass rates}
 
+Table~\ref{tab:per_model} reports per-model pass counts and rates over the full
+paid panel, and Figure~\ref{fig:per_model} shows the same results split by the
+quantum and classical halves.
+
 \begin{table}[h!]
 \centering
 \caption{Per-model pass counts and rates across 12 paired prompts $\times$ 2
@@ -516,7 +520,7 @@ paid models.}
 \label{fig:per_tier}
 \end{figure}
 
-Two inferential checks support what the figure shows (Section~\ref{sec:stats}).
+Two inferential checks support what Figure~\ref{fig:per_tier} shows (Section~\ref{sec:stats}).
 Models differ in quantum-half failure rate far beyond chance ($\chi^2(8) = 77$,
 $p = 2\times10^{-13}$; this treats cells as independent, so the $p$ is optimistic
 given prompt clustering, but the effect is large enough that the conclusion is not
@@ -628,7 +632,8 @@ bar is the genuinely quantum-specific deficit.}
 \label{fig:stress}
 \end{figure}
 
-Aggregating over the QFT-3 failures, only \textbf{8 of 16 (50\%, 95\% Wilson CI
+Figure~\ref{fig:stress} plots the QFT-3 pass rates under the quantum task and the
+two controls. Aggregating over the QFT-3 failures, only \textbf{8 of 16 (50\%, 95\% Wilson CI
 [28, 72])} occur at a cell where the model \emph{passed} the matched control ---
 half the apparent specificity the structural control reported. Because these 16
 cells cluster within only 5 models, the per-cell Wilson interval understates the
@@ -735,6 +740,9 @@ errors. Three named subtypes appear:
   visual form of a phase-flip recipe without verifying that the composition
   introduces any phase.
 \end{description}
+
+Figure~\ref{fig:taxonomy_per_model} breaks each model's quantum-half failures into
+the named subtypes defined above.
 
 \begin{figure}[h!]
 \centering
@@ -864,7 +872,8 @@ relative to a full agent sweep over our 12 prompts, so the headline agent
 run is reported on the paid panel, where rate limits do not bind.
 
 \paragraph{Headline result: 12 prompts $\times$ 3 Claude tiers = 36 cells.}
-Round 0 (single-shot) passes: 31/36 (86.1\%). After up to 3 repair rounds:
+Figure~\ref{fig:agent_uplift} plots the cumulative pass rate at each repair-round
+budget. Round 0 (single-shot) passes: 31/36 (86.1\%). After up to 3 repair rounds:
 33/36 (91.7\%). Two cells recovered by feedback (failed round 0, passed
 eventually); three cells were unrecoverable within the 3-round budget. The
 uplift is not statistically significant at this scale: the pre-registered exact
@@ -1104,7 +1113,7 @@ ablations (\texttt{src/ablation.py}, \texttt{src/ablation\_thinking.py}), the
 independent re-coding (\texttt{src/recode.py}), and the analysis pipeline
 (\texttt{src/analysis.py}) ---
 with a 28-test suite (\texttt{tests/}) --- are publicly available at
-\url{https://github.com/mnn31/llm4quantum} and archived at Zenodo (\url{https://doi.org/10.5281/zenodo.20600905}). Every cached response is keyed by
+\url{https://github.com/mnn31/llm4quantum} and archived on Zenodo at \url{https://zenodo.org/records/20600905} (DOI: 10.5281/zenodo.20600905). Every cached response is keyed by
 \textsc{sha256}$(\text{prompt}, \text{model}, T, \text{seed})$ and is exactly
 reproducible offline; the cache is idempotent across reruns and skips
 already-completed cells.

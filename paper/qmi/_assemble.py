@@ -116,11 +116,14 @@ directly or indirectly related to the work submitted for publication.
 Not applicable. This study did not involve human participants, human data or
 tissue, or animals.
 
+\paragraph{Clinical trial number.}
+Not applicable.
+
 \paragraph{Data availability.}
 The paired-prompt dataset, all cached model responses, and the per-cell taxonomy
 codings that support the findings of this study are openly available in the
 \textsc{llm4quantum} repository at \url{https://github.com/mnn31/llm4quantum},
-and archived at Zenodo (DOI: \url{https://doi.org/10.5281/zenodo.20600905}).
+and archived on Zenodo at \url{https://zenodo.org/records/20600905} (DOI: 10.5281/zenodo.20600905).
 
 \paragraph{Code availability.}
 The complete evaluation, statistics, modeling, ablation, and analysis pipeline,
